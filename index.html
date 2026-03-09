@@ -1,0 +1,2487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Clarity First</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,300;0,9..144,400;1,9..144,200;1,9..144,300;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080C14;--s1:#0D1220;--s2:#111827;--s3:#1A2438;--s4:#243048;
+  --ink:#E8EDF5;--ink2:#B8C4D8;--ink3:#7A8BA8;--ink4:#485470;
+  --sage:#4D9EFF;--sage2:#70B3FF;--sage3:#2B7AE0;--sagedim:rgba(77,158,255,.10);--sagebd:rgba(77,158,255,.24);
+  --teal:#38C9C0;--teal2:#55D8D0;--tealdim:rgba(56,201,192,.08);--tealbd:rgba(56,201,192,.20);
+  --gold:#C8A84A;--golddim:rgba(200,168,74,.09);--goldbd:rgba(200,168,74,.22);
+  --amber:#E0943A;--amber2:#F0A84E;--amberdim:rgba(224,148,58,.09);--amberbd:rgba(224,148,58,.22);
+  --risk:#E05555;--riskdim:rgba(224,85,85,.08);--riskbd:rgba(224,85,85,.20);
+  --bd:rgba(255,255,255,.07);--bd2:rgba(255,255,255,.04);--bd3:rgba(255,255,255,.13);
+  --r:18px;--r2:12px;--r3:8px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{font-size:15px;-webkit-font-smoothing:antialiased;scroll-behavior:smooth;}
+body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;overflow-x:hidden;min-height:100vh;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:0;opacity:1;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+textarea,input,select{font-family:inherit;}
+img{display:block;}
+
+/* VIEWS */
+.view{display:none;position:relative;z-index:1;}
+.view.on{display:block;animation:fadeUp .35s cubic-bezier(.16,1,.3,1) both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;background:rgba(8,12,20,.90);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--bd);z-index:900;}
+.nav-logo{font-family:'Fraunces',serif;font-size:17px;font-weight:400;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:7px;letter-spacing:-.2px;}
+.nav-dot{width:5px;height:5px;border-radius:50%;background:var(--sage);animation:pulse 3s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+.nav-links{display:flex;align-items:center;gap:2px;}
+.nl{padding:6px 12px;border-radius:100px;font-size:12.5px;font-weight:500;color:var(--ink4);cursor:pointer;transition:all .15s;background:none;border:none;}
+.nl:hover{color:var(--ink2);background:var(--s3);}
+.nl.on{color:var(--sage);background:var(--sagedim);}
+.nav-cta{padding:7px 18px;border-radius:100px;font-size:12.5px;font-weight:600;background:var(--sage);color:#06090F;cursor:pointer;transition:all .18s;border:none;}
+.nav-cta:hover{background:var(--sage2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(77,158,255,.28);}
+
+/* PAGE WRAPPER */
+.page{padding-top:56px;min-height:100vh;}
+.wrap{max-width:1040px;margin:0 auto;padding:0 44px;}
+.sec{padding:52px 0;}
+.sec-sm{padding:36px 0;}
+
+/* TYPOGRAPHY */
+.serif{font-family:'Fraunces',serif;}
+.display{font-family:'Fraunces',serif;font-weight:300;letter-spacing:-1.5px;line-height:1.05;}
+.eyebrow{font-size:10px;font-weight:700;letter-spacing:2.2px;text-transform:uppercase;color:var(--ink4);}
+.ey-s{color:var(--sage);}
+.ey-t{color:var(--teal);}
+.ey-g{color:var(--gold);}
+.human{font-size:14px;color:var(--ink2);line-height:1.72;margin-bottom:18px;}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;}
+.g32{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;}
+.g31{display:grid;grid-template-columns:2fr 1fr;gap:20px;}
+
+/* CARDS */
+.card{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);}
+.cp{padding:20px 22px;}
+
+/* TAGS */
+.tag{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.2px;}
+.ts{background:var(--sagedim);color:var(--sage);border:1px solid var(--sagebd);}
+.tt{background:var(--tealdim);color:var(--teal);border:1px solid var(--tealbd);}
+.ta{background:var(--amberdim);color:var(--amber);border:1px solid var(--amberbd);}
+.tg{background:var(--golddim);color:var(--gold);border:1px solid var(--goldbd);}
+.tn{background:var(--s3);color:var(--ink3);border:1px solid var(--bd);}
+.tr{background:var(--riskdim);color:var(--risk);border:1px solid var(--riskbd);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 24px;border-radius:100px;font-size:13.5px;font-weight:600;border:none;cursor:pointer;transition:all .18s;white-space:nowrap;line-height:1;}
+.b-sage{background:var(--sage);color:#06090F;}
+.b-sage:hover{background:var(--sage2);transform:translateY(-1px);box-shadow:0 6px 20px rgba(77,158,255,.28);}
+.b-parch{background:var(--ink);color:var(--bg);}
+.b-parch:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,0,0,.3);}
+.b-ghost{background:rgba(255,255,255,.05);border:1px solid var(--bd3);color:var(--ink2);}
+.b-ghost:hover{background:var(--s3);color:var(--ink);}
+.b-text{background:none;border:none;color:var(--ink3);font-size:13px;padding:6px 10px;}
+.b-text:hover{color:var(--ink2);}
+.b-xl{padding:15px 36px;font-size:15px;}
+.b-sm{padding:7px 16px;font-size:12px;}
+.b-full{width:100%;justify-content:center;}
+
+/* STEP INDICATOR */
+.step-bar{background:rgba(8,12,20,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);padding:10px 44px;position:sticky;top:56px;z-index:80;display:flex;align-items:center;gap:0;}
+.step-item{display:flex;align-items:center;gap:8px;flex:1;}
+.step-dot{width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;flex-shrink:0;transition:all .3s;}
+.sd-done{background:var(--sagedim);color:var(--sage);border:1px solid var(--sagebd);}
+.sd-active{background:var(--sage);color:#06090F;}
+.sd-todo{background:var(--s3);color:var(--ink4);border:1px solid var(--bd);}
+.step-label{font-size:11px;font-weight:600;color:var(--ink4);transition:color .3s;}
+.step-label.active{color:var(--sage);}
+.step-label.done{color:var(--ink3);}
+.step-conn{flex:1;height:1px;background:var(--bd);margin:0 8px;max-width:40px;}
+.step-conn.done{background:var(--sagebd);}
+
+/* SIGNAL CARDS */
+.sig{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:20px 22px;position:relative;overflow:hidden;transition:all .22s;}
+.sig:hover{border-color:var(--bd3);transform:translateY(-2px);box-shadow:0 12px 32px rgba(0,0,0,.25);}
+.sig::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px 2px 0 0;}
+.sig-s::before{background:linear-gradient(90deg,var(--sage3),var(--sage2));}
+.sig-a::before{background:linear-gradient(90deg,var(--amber),var(--amber2));}
+.sig-t::before{background:linear-gradient(90deg,var(--teal),var(--teal2));}
+.sig-lbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:9px;}
+.sig-val{font-family:'Fraunces',serif;font-size:19px;font-weight:300;color:var(--ink);margin-bottom:10px;line-height:1.25;}
+.sig-body{font-size:13px;color:var(--ink2);line-height:1.7;margin-bottom:11px;}
+.sig-conclusion{font-size:12.5px;padding:10px 13px;background:var(--s1);border-radius:var(--r3);border-left:2px solid var(--sagebd);color:var(--ink2);line-height:1.6;margin-top:10px;}
+.sig-conclusion-loading{font-size:12px;color:var(--ink4);font-style:italic;padding:10px 13px;}
+
+/* CLARITY MOMENT */
+.cm-overlay{position:fixed;inset:0;background:rgba(8,14,10,.85);backdrop-filter:blur(24px);z-index:950;display:none;align-items:center;justify-content:center;padding:24px;}
+.cm-overlay.open{display:flex;animation:fadeUp .4s cubic-bezier(.16,1,.3,1) both;}
+.cm-card{max-width:520px;width:100%;background:linear-gradient(145deg,#0D1E3A,#080C14);border:1px solid var(--sagebd);border-radius:22px;padding:36px;box-shadow:0 40px 80px rgba(0,0,0,.6),0 0 0 1px rgba(77,158,255,.08);}
+.cm-eyebrow{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--sage);margin-bottom:18px;display:flex;align-items:center;gap:7px;}
+.cm-dot{width:4px;height:4px;border-radius:50%;background:var(--sage);}
+.cm-name{font-family:'Fraunces',serif;font-size:13px;font-weight:300;color:var(--ink3);margin-bottom:8px;}
+.cm-text{font-family:'Fraunces',serif;font-size:22px;font-weight:300;color:var(--ink);line-height:1.45;margin-bottom:22px;letter-spacing:-.3px;}
+.cm-loading{font-size:13px;color:var(--ink3);font-style:italic;margin-bottom:22px;min-height:80px;display:flex;align-items:center;}
+.cm-actions{display:flex;gap:9px;}
+
+/* MACRO EVENTS */
+.me{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:20px 22px;margin-bottom:10px;cursor:pointer;transition:all .2s;}
+.me:hover{border-color:var(--bd3);transform:translateX(3px);}
+.me-title{font-family:'Fraunces',serif;font-size:16px;font-weight:300;color:var(--ink);line-height:1.35;margin-bottom:7px;}
+.me-body{font-size:13px;color:var(--ink2);line-height:1.68;margin-bottom:11px;}
+.me-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.me-sec{font-size:11px;color:var(--ink4);}
+.me-expand{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--bd2);}
+.me-expand.open{display:block;}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.dual-s{background:var(--sagedim);border:1px solid var(--sagebd);border-radius:var(--r2);padding:13px 15px;}
+.dual-a{background:var(--amberdim);border:1px solid var(--amberbd);border-radius:var(--r2);padding:13px 15px;}
+.dl-l{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;}
+.dl-t{font-size:12.5px;color:var(--ink2);line-height:1.62;}
+.me-connect{background:var(--tealdim);border:1px solid var(--tealbd);border-radius:var(--r3);padding:10px 13px;font-size:12.5px;color:var(--teal2);line-height:1.6;margin-bottom:10px;font-weight:500;}
+.me-connect-loading{font-size:12px;color:var(--ink4);font-style:italic;padding:10px 13px;}
+
+/* METRIC BLOCKS */
+.mb{background:var(--s1);border:1px solid var(--bd);border-left:3px solid transparent;border-radius:var(--r2);margin-bottom:8px;overflow:hidden;transition:border-left-color .2s;}
+.mb:hover{border-left-color:var(--sagebd);}
+.mb.open{border-left-color:var(--sage);}
+.mb-head{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;cursor:pointer;gap:12px;}
+.mb-q{font-size:12.5px;font-weight:600;color:var(--ink2);flex:1;}
+.mb-right{display:flex;align-items:center;gap:11px;flex-shrink:0;}
+.mb-num{font-family:'Fraunces',serif;font-size:17px;font-weight:300;color:var(--ink);}
+.mb-chev{color:var(--ink4);font-size:9px;transition:transform .2s;}
+.mb.open .mb-chev{transform:rotate(180deg);}
+.mb-body{display:none;padding:0 16px 14px;border-top:1px solid var(--bd2);}
+.mb.open .mb-body{display:block;}
+.mb-ctx{font-size:11px;color:var(--ink4);font-style:italic;padding-top:9px;margin-bottom:11px;}
+.mb-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px;margin-bottom:11px;}
+.mb-cl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink4);margin-bottom:3px;}
+.mb-ct{font-size:12.5px;color:var(--ink2);line-height:1.6;}
+.mb-verdict{background:var(--s2);border-radius:var(--r3);padding:9px 12px;font-size:12.5px;color:var(--sage);font-weight:600;line-height:1.55;border-left:2px solid var(--sagebd);}
+
+/* TIMELINE */
+.tl{position:relative;padding-left:24px;}
+.tl::before{content:'';position:absolute;left:5px;top:6px;bottom:6px;width:1px;background:linear-gradient(to bottom,var(--sagebd),transparent);}
+.tl-item{position:relative;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--bd2);}
+.tl-item:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+.tl-dot{position:absolute;left:-20px;top:3px;width:11px;height:11px;border-radius:50%;}
+.tld-s{background:var(--sage);box-shadow:0 0 0 3px rgba(77,158,255,.14);}
+.tld-a{background:var(--amber);}
+.tld-t{background:var(--teal);}
+.tld-n{background:var(--s4);border:1px solid var(--bd3);}
+.tl-date{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink4);margin-bottom:4px;}
+.tl-title{font-family:'Fraunces',serif;font-size:15px;font-weight:300;color:var(--ink);margin-bottom:4px;line-height:1.35;}
+.tl-body{font-size:13px;color:var(--ink2);line-height:1.65;}
+.tl-tags{margin-top:7px;display:flex;gap:5px;flex-wrap:wrap;}
+
+/* THREE STATEMENT TAP */
+.tap-card{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px;cursor:pointer;transition:all .22s;margin-bottom:10px;}
+.tap-card:hover{border-color:var(--sagebd);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.2);}
+.tap-card.selected{border-color:var(--sage);background:var(--sagedim);transform:translateY(-2px);box-shadow:0 8px 24px rgba(77,158,255,.15);}
+.tap-card.faded{opacity:.4;transform:none;}
+.tap-card-icon{font-size:20px;margin-bottom:8px;}
+.tap-card-text{font-family:'Fraunces',serif;font-size:16px;font-weight:300;color:var(--ink);line-height:1.4;}
+.tap-card-sub{font-size:12px;color:var(--ink3);margin-top:5px;line-height:1.55;}
+
+/* PRACTICE INVESTMENT */
+.pi-card{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);overflow:hidden;}
+.pi-name{font-family:'Fraunces',serif;font-size:19px;font-weight:300;color:var(--ink);}
+.pi-sub{font-size:11.5px;color:var(--ink4);margin-bottom:9px;}
+.pi-read{background:var(--s1);border:1px solid var(--bd2);border-left:3px solid var(--sagebd);border-radius:var(--r3);padding:11px 13px;font-size:12.5px;font-style:italic;color:var(--ink2);line-height:1.65;margin:10px 0;}
+.pi-lh{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r2);padding:12px 14px;margin:10px 0;}
+.pi-lh-l{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:6px;}
+.pi-lh-bar{height:3px;background:var(--s3);border-radius:2px;overflow:hidden;margin-bottom:8px;}
+.pi-lh-fill{height:100%;border-radius:2px;}
+.pi-changes{display:flex;flex-direction:column;gap:5px;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd2);}
+.pi-ch{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink2);line-height:1.5;}
+
+/* OUTCOME CARDS */
+.oc{border-radius:var(--r);padding:18px 20px;margin-bottom:10px;border:1px solid;}
+.oc-h{background:var(--sagedim);border-color:var(--sagebd);}
+.oc-e{background:var(--golddim);border-color:var(--goldbd);}
+.oc-g{background:var(--amberdim);border-color:var(--amberbd);}
+.oc-l{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+.oc-ttl{font-family:'Fraunces',serif;font-size:17px;font-weight:300;color:var(--ink);margin-bottom:6px;}
+.oc-t{font-size:13px;color:var(--ink2);line-height:1.65;}
+
+/* PROFILE */
+.jp-ring-wrap{position:relative;width:116px;height:116px;flex-shrink:0;}
+.jp-ring-svg{transform:rotate(-90deg);}
+.jp-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.jp-val{font-family:'Fraunces',serif;font-size:25px;font-weight:300;color:var(--sage);line-height:1;}
+.jp-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink4);margin-top:2px;}
+.jp-str{background:var(--sagedim);border:1px solid var(--sagebd);border-radius:var(--r);padding:15px 17px;margin-bottom:8px;}
+.jp-gap{background:var(--amberdim);border:1px solid var(--amberbd);border-radius:var(--r);padding:15px 17px;margin-bottom:8px;}
+.jp-ico{font-size:17px;margin-bottom:5px;}
+.jp-ttl{font-family:'Fraunces',serif;font-size:15px;font-weight:400;color:var(--ink);margin-bottom:4px;}
+.jp-body{font-size:12.5px;color:var(--ink2);line-height:1.6;}
+.jp-score{display:flex;align-items:center;gap:8px;margin-top:7px;}
+.jp-sbar{flex:1;height:2px;background:var(--s3);border-radius:1px;overflow:hidden;}
+.jp-sfill{height:100%;border-radius:1px;background:var(--sage);}
+.jp-slbl{font-size:10.5px;font-weight:600;white-space:nowrap;}
+
+/* CLARITY TIMELINE */
+.ct-item{display:flex;gap:12px;position:relative;margin-bottom:14px;}
+.ct-item:not(:last-child)::after{content:'';position:absolute;left:12px;top:26px;bottom:-7px;width:1px;background:var(--bd);}
+.ct-dot{width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;z-index:1;}
+.ct-done{background:var(--sagedim);color:var(--sage);border:1px solid var(--sagebd);}
+.ct-active{background:var(--sage);color:#06090F;}
+.ct-todo{background:var(--s3);color:var(--ink4);border:1px solid var(--bd);}
+.ct-date{font-size:10px;color:var(--ink4);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px;}
+.ct-text{font-size:13px;color:var(--ink2);line-height:1.55;}
+
+/* WATCHLIST ITEMS */
+.wli{display:flex;align-items:center;justify-content:space-between;padding:10px 11px;border-radius:var(--r2);cursor:pointer;transition:background .15s;}
+.wli:hover{background:var(--s3);}
+.wli-logo{width:33px;height:33px;border-radius:8px;background:var(--s3);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.wli-nm{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:1px;}
+.wli-sig{font-size:11px;color:var(--ink4);}
+.wli-up{font-size:12px;font-weight:600;color:var(--sage);}
+.wli-dn{font-size:12px;font-weight:600;color:var(--risk);}
+
+/* COMPANY LIST ITEMS */
+.ci{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:var(--r2);cursor:pointer;transition:background .15s;}
+.ci:hover{background:var(--s3);}
+.ci-l{display:flex;align-items:center;gap:10px;}
+.ci-logo{width:35px;height:35px;border-radius:8px;background:var(--s3);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.ci-nm{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:1px;}
+.ci-ds{font-size:11px;color:var(--ink4);}
+
+/* HEATMAP */
+.heatmap{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:26px;}
+.hm{border-radius:var(--r2);padding:13px 15px;cursor:pointer;transition:all .2s;border:1px solid transparent;}
+.hm:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.28);}
+.hm-s{background:rgba(77,158,255,.11);border-color:var(--sagebd);}
+.hm-m{background:rgba(200,138,42,.08);border-color:var(--amberbd);}
+.hm-c{background:rgba(200,80,80,.07);border-color:var(--riskbd);}
+.hm-ico{font-size:19px;margin-bottom:6px;}
+.hm-nm{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.hm-sig{font-size:11px;font-weight:600;}
+.hm-cnt{font-size:11px;color:var(--ink4);margin-top:1px;}
+
+/* STAT CARDS */
+.stat{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r2);padding:15px 17px;}
+.stat-v{font-family:'Fraunces',serif;font-size:27px;font-weight:200;color:var(--ink);margin-bottom:2px;}
+.stat-l{font-size:10px;color:var(--ink4);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+
+/* QUICK ACTION CARDS */
+.sc{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px;cursor:pointer;transition:all .2s;}
+.sc:hover{border-color:var(--sagebd);transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.25);}
+.sc-ico{font-size:22px;margin-bottom:7px;}
+.sc-nm{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.sc-cnt{font-size:11px;color:var(--ink4);}
+
+/* FILTER BAR */
+.fbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;}
+.fb{padding:6px 13px;border-radius:100px;border:1px solid var(--bd);background:var(--s2);font-size:12px;font-weight:500;color:var(--ink3);cursor:pointer;transition:all .15s;}
+.fb.on{background:var(--sage);color:#06090F;border-color:transparent;}
+.fb:hover:not(.on){border-color:var(--bd3);color:var(--ink2);}
+
+/* PROGRESS */
+.prog{height:3px;background:var(--s3);border-radius:2px;overflow:hidden;}
+.prog-f{height:100%;background:linear-gradient(90deg,var(--sage3),var(--sage));}
+
+/* ONBOARDING */
+.onb-opt{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:var(--r2);padding:13px 17px;font-size:13.5px;font-weight:500;color:var(--ink2);text-align:left;cursor:pointer;transition:all .18s;margin-bottom:8px;line-height:1.45;}
+.onb-opt:hover{border-color:var(--bd3);color:var(--ink);}
+.onb-opt.sel{border-color:var(--sagebd);background:var(--sagedim);color:var(--sage);font-weight:600;}
+.onb-prog{height:2px;background:var(--s3);border-radius:1px;overflow:hidden;margin-bottom:32px;}
+.onb-pf{height:100%;background:var(--sage);transition:width .4s ease;}
+
+/* CHIP */
+.chip{background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:8px 16px;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;transition:all .18s;}
+.chip:hover{border-color:var(--sagebd);color:var(--sage);background:var(--sagedim);}
+
+/* COMFORT CARDS */
+.rc{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:16px 18px;cursor:pointer;transition:all .2s;}
+.rc:hover{border-color:var(--sagebd);background:var(--sagedim);}
+.rc-ttl{font-size:13.5px;font-weight:600;color:var(--ink);margin-bottom:5px;}
+.rc-dsc{font-size:12.5px;color:var(--ink3);line-height:1.6;}
+
+/* STOCK TABS */
+.stab-bar{display:flex;gap:2px;padding:0 44px;background:var(--s1);border-bottom:1px solid var(--bd);position:sticky;top:56px;z-index:80;overflow-x:auto;}
+.stab{padding:12px 17px;font-size:12.5px;font-weight:500;color:var(--ink3);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;white-space:nowrap;flex-shrink:0;}
+.stab:hover{color:var(--ink2);}
+.stab.on{color:var(--sage);border-bottom-color:var(--sage);}
+.stab-panel{display:none;}
+.stab-panel.on{display:block;}
+
+/* ENTRY EXIT */
+.ez{border-radius:var(--r);border-left:4px solid var(--bd);padding:17px 19px;margin-bottom:12px;}
+.ez-neu{border-left-color:var(--gold);background:var(--golddim);}
+.ez-str{border-left-color:var(--sage);background:var(--sagedim);}
+.ez-rsk{border-left-color:var(--risk);background:var(--riskdim);}
+.ez-l{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--ink4);margin-bottom:4px;}
+.ez-v{font-family:'Fraunces',serif;font-size:19px;font-weight:300;color:var(--ink);margin-bottom:6px;}
+.ez-t{font-size:13px;color:var(--ink2);line-height:1.62;}
+.edr{display:flex;gap:11px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--bd2);}
+.edr:last-child{border-bottom:none;}
+.edr-ico{font-size:13px;flex-shrink:0;margin-top:2px;}
+.edr-q{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink4);margin-bottom:2px;}
+.edr-a{font-size:13px;color:var(--ink2);line-height:1.6;}
+.exit-card{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:17px 19px;}
+.ex-item{display:flex;gap:11px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--bd2);}
+.ex-item:last-child{border-bottom:none;}
+.ex-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:5px;}
+.ex-q{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:2px;}
+.ex-a{font-size:12px;color:var(--ink3);line-height:1.55;}
+
+/* CONFIDENCE */
+.conf{background:var(--sagedim);border:1px solid var(--sagebd);border-radius:var(--r);padding:19px 21px;}
+.conf-v{font-family:'Fraunces',serif;font-size:19px;font-weight:300;color:var(--sage);margin-bottom:6px;}
+.conf-bar{height:3px;background:var(--s3);border-radius:2px;overflow:hidden;margin-bottom:10px;}
+.conf-fill{height:100%;background:linear-gradient(90deg,var(--sage3),var(--sage));}
+.conf-t{font-size:13px;color:var(--ink2);line-height:1.68;}
+
+/* ASK BUTTON */
+.ask-btn{position:fixed;bottom:28px;right:28px;width:44px;height:44px;border-radius:50%;background:var(--sage);color:#06090F;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:800;box-shadow:0 4px 16px rgba(77,158,255,.35);transition:all .2s;border:none;animation:askpulse 3s ease-in-out infinite;}
+@keyframes askpulse{0%,100%{box-shadow:0 4px 16px rgba(77,158,255,.35)}50%{box-shadow:0 4px 24px rgba(77,158,255,.55)}}
+.ask-btn:hover{transform:scale(1.08);background:var(--sage2);}
+.ask-sheet{position:fixed;bottom:0;left:0;right:0;background:var(--s2);border-top:1px solid var(--bd3);border-radius:20px 20px 0 0;padding:22px 24px 32px;z-index:850;transform:translateY(100%);transition:transform .3s cubic-bezier(.16,1,.3,1);}
+.ask-sheet.open{transform:translateY(0);}
+.ask-sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.ask-sheet-ttl{font-size:13.5px;font-weight:600;color:var(--ink);}
+.ask-input{width:100%;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r3);padding:11px 14px;font-size:13.5px;color:var(--ink);outline:none;transition:border-color .2s;resize:none;height:64px;line-height:1.6;}
+.ask-input:focus{border-color:var(--sagebd);}
+.ask-input::placeholder{color:var(--ink4);}
+.ask-response{background:var(--s1);border:1px solid var(--bd2);border-radius:var(--r3);padding:12px 14px;font-size:13px;color:var(--ink2);line-height:1.68;margin-top:11px;display:none;}
+.ask-response.show{display:block;}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(16px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px;}
+.overlay.open{display:flex;}
+.modal{background:var(--s2);border:1px solid var(--bd3);border-radius:20px;width:450px;max-width:100%;box-shadow:0 40px 80px rgba(0,0,0,.5);overflow:hidden;}
+.modal-h{padding:18px 22px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;}
+.modal-ttl{font-family:'Fraunces',serif;font-size:17px;font-weight:300;color:var(--ink);}
+.modal-x{width:26px;height:26px;border-radius:50%;border:1px solid var(--bd3);background:none;color:var(--ink3);font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.modal-x:hover{background:var(--s3);color:var(--ink);}
+.modal-b{padding:20px 22px;}
+.s-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--ink4);margin-bottom:5px;}
+.s-input{width:100%;background:var(--s1);border:1px solid var(--bd);border-radius:var(--r3);padding:10px 13px;font-size:14px;color:var(--ink);outline:none;transition:border-color .2s;margin-bottom:13px;}
+.s-input:focus{border-color:var(--sagebd);}
+.s-input::placeholder{color:var(--ink4);}
+select.s-input option{background:var(--s2);color:var(--ink);}
+
+/* REENTRY SCREEN */
+#view-reentry{background:var(--bg);}
+.reentry-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px;position:relative;overflow:hidden;}
+
+/* MOBILE NAV */
+.mob-nav{display:none;position:fixed;bottom:0;left:0;right:0;background:rgba(8,12,20,.95);backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding:7px 0 16px;z-index:900;justify-content:space-around;}
+.mnb{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:none;padding:4px 10px;cursor:pointer;}
+.mnb-ico{font-size:18px;}
+.mnb-lbl{font-size:9px;font-weight:700;color:var(--ink4);letter-spacing:.5px;text-transform:uppercase;}
+.mnb.on .mnb-lbl{color:var(--sage);}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .nav{padding:0 20px;}
+  .nav-links{display:none;}
+  .wrap{padding:0 20px;}
+  .stab-bar{padding:0 20px;}
+  .step-bar{padding:10px 20px;}
+  .g2,.g3,.g4{grid-template-columns:1fr 1fr;}
+  .g32,.g31{grid-template-columns:1fr;}
+  .mb-grid,.dual{grid-template-columns:1fr;}
+  .heatmap{grid-template-columns:1fr 1fr;}
+  .mob-nav{display:flex;}
+  .page{padding-bottom:70px;}
+  .ask-btn{bottom:80px;}
+}
+@media(max-width:560px){
+  .g2,.g3,.g4,.heatmap{grid-template-columns:1fr;}
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.loading-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--sage);animation:blink 1.2s ease-in-out infinite;}
+.loading-dot:nth-child(2){animation-delay:.2s;}
+.loading-dot:nth-child(3){animation-delay:.4s;}
+</style>
+</head>
+<body>
+
+<!-- CLARITY MOMENT OVERLAY -->
+<div class="cm-overlay" id="cm-overlay">
+  <div class="cm-card">
+    <div class="cm-eyebrow"><div class="cm-dot"></div>Your Clarity Moment</div>
+    <div class="cm-name" id="cm-name"></div>
+    <div class="cm-text" id="cm-text">
+      <div class="cm-loading" id="cm-loading"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></div>
+    </div>
+    <div class="cm-actions" id="cm-actions" style="display:none">
+      <button class="btn b-sage" onclick="cmNext()" id="cm-next-btn">Start Practice Investment →</button>
+      <button class="btn b-ghost" onclick="closeCM()">Not yet</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASK BUTTON + SHEET -->
+<button class="ask-btn" id="ask-btn" onclick="openAsk()" style="display:none">Ask</button>
+<div class="ask-sheet" id="ask-sheet">
+  <div class="ask-sheet-h">
+    <div class="ask-sheet-ttl">What's confusing right now?</div>
+    <button class="btn b-text b-sm" onclick="closeAsk()">Done</button>
+  </div>
+  <textarea class="ask-input" id="ask-input" placeholder="Ask anything about what you're looking at..."></textarea>
+  <div style="display:flex;gap:8px;margin-top:10px">
+    <button class="btn b-sage b-sm" onclick="submitAsk()">Ask →</button>
+  </div>
+  <div class="ask-response" id="ask-response"></div>
+</div>
+
+<!-- PRACTICE INVESTMENT MODAL -->
+<div class="overlay" id="pi-overlay" onclick="overlayBg(event)">
+  <div class="modal">
+    <div class="modal-h"><div class="modal-ttl">Start Practice Investment</div><button class="modal-x" onclick="closeModal()">✕</button></div>
+    <div class="modal-b">
+      <div id="pi-cm-reminder" style="background:var(--sagedim);border:1px solid var(--sagebd);border-radius:var(--r2);padding:12px 14px;margin-bottom:16px;font-family:'Fraunces',serif;font-size:13.5px;font-style:italic;color:var(--ink);line-height:1.55;display:none"></div>
+      <div class="s-label">Practice amount (₹)</div>
+      <input class="s-input" type="number" id="pi-amt" placeholder="e.g. 5000">
+      <div class="s-label">How long are you giving this?</div>
+      <select class="s-input" id="pi-hor"><option value="">Select time horizon</option><option>3 months</option><option>6 months</option><option>12 months</option><option>18+ months</option></select>
+      <div style="background:var(--s1);border:1px solid var(--bd2);border-radius:var(--r3);padding:10px 13px;font-size:12.5px;color:var(--ink3);line-height:1.55;margin-bottom:16px">💡 After this closes, we'll show you exactly what your read got right, what it missed, and what to build on next.</div>
+      <div style="display:flex;gap:8px"><button class="btn b-ghost" style="flex:1" onclick="closeModal()">Cancel</button><button class="btn b-sage" style="flex:2" onclick="confirmPI()">Start →</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav" id="main-nav" style="display:none">
+  <div class="nav-logo" onclick="go('home')"><div class="nav-dot"></div>Clarity First</div>
+  <div class="nav-links">
+    <button class="nl" onclick="go('home')">Home</button>
+    <button class="nl" onclick="go('discover')">Discover</button>
+    <button class="nl" onclick="go('macro')">Market Events</button>
+    <button class="nl" onclick="go('investments')">Practice</button>
+    <button class="nl" onclick="go('profile')">My Clarity</button>
+  </div>
+  <button class="nav-cta" onclick="go('onb1')">Get started →</button>
+</nav>
+
+<!-- ONBOARDING NAV (no links) -->
+<nav class="nav" id="onb-nav">
+  <div class="nav-logo"><div class="nav-dot"></div>Clarity First</div>
+</nav>
+
+
+<!-- ══ FLOW 1 — FIRST OPEN ══ -->
+<div class="view on" id="view-f1s1">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 44px;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% 42%,rgba(77,158,255,.07) 0%,transparent 65%),radial-gradient(ellipse 35% 30% at 80% 70%,rgba(74,156,172,.05) 0%,transparent 60%);pointer-events:none"></div>
+    <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(77,158,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(77,158,255,.025) 1px,transparent 1px);background-size:68px 68px;pointer-events:none;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black,transparent)"></div>
+    <div style="position:relative;z-index:1;max-width:680px">
+      <div style="display:inline-flex;align-items:center;gap:8px;background:var(--sagedim);border:1px solid var(--sagebd);border-radius:100px;padding:6px 16px;font-size:10px;font-weight:700;color:var(--sage);letter-spacing:2px;text-transform:uppercase;margin-bottom:36px"><span style="width:5px;height:5px;border-radius:50%;background:var(--sage);animation:blink 2.5s infinite"></span>For India's first-time investors</div>
+      <div class="display" style="font-size:clamp(44px,7vw,84px);color:var(--ink);margin-bottom:20px">You want to invest.<br>But it feels <em style="color:var(--sage);font-style:italic">confusing.</em></div>
+      <p style="font-size:17px;color:var(--ink3);line-height:1.78;max-width:380px;margin:0 auto 44px">It's not a knowledge problem.<br>It's a clarity problem.</p>
+      <button class="btn b-sage b-xl" onclick="go('f1s2')">That's exactly how I feel →</button>
+      <div style="display:flex;justify-content:center;gap:6px;margin-top:28px">
+        <div style="width:16px;height:4px;border-radius:2px;background:var(--sage)"></div>
+        <div style="width:4px;height:4px;border-radius:50%;background:var(--s4)"></div>
+        <div style="width:4px;height:4px;border-radius:50%;background:var(--s4)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-f1s2">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 44px;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 42% at 28% 52%,rgba(56,201,192,.05) 0%,transparent 70%);pointer-events:none"></div>
+    <div style="max-width:640px;width:100%;text-align:center;position:relative;z-index:1">
+      <div class="display" style="font-size:clamp(32px,5.2vw,60px);color:var(--ink);margin-bottom:32px">Clarity First helps you understand what you're seeing — <em style="color:var(--sage);font-style:italic">before you act.</em></div>
+      <div style="max-width:320px;margin:0 auto 40px;text-align:left">
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd2)"><span style="color:var(--ink4);font-size:11px">—</span><span style="font-size:15.5px;color:var(--ink3)">Not courses.</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd2)"><span style="color:var(--ink4);font-size:11px">—</span><span style="font-size:15.5px;color:var(--ink3)">Not tips.</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--bd2)"><span style="color:var(--ink4);font-size:11px">—</span><span style="font-size:15.5px;color:var(--ink3)">Not predictions.</span></div>
+        <div style="display:flex;align-items:center;gap:12px;padding:12px 0"><span style="color:var(--sage);font-size:12px">✦</span><span style="font-size:15.5px;color:var(--ink);font-weight:600">Structured interpretation. For you.</span></div>
+      </div>
+      <button class="btn b-parch b-xl" onclick="go('f1s3')">Show me how →</button>
+      <div style="display:flex;justify-content:center;gap:6px;margin-top:28px">
+        <div style="width:4px;height:4px;border-radius:50%;background:var(--s4)"></div>
+        <div style="width:16px;height:4px;border-radius:2px;background:var(--sage)"></div>
+        <div style="width:4px;height:4px;border-radius:50%;background:var(--s4)"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-f1s3">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 44px;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 45% 38% at 72% 44%,rgba(77,158,255,.05) 0%,transparent 70%);pointer-events:none"></div>
+    <div style="max-width:580px;width:100%;text-align:center;position:relative;z-index:1">
+      <div class="display" style="font-size:clamp(30px,4.8vw,56px);color:var(--ink);margin-bottom:18px">The goal is simple.<br>You stop asking<br>others what to do.</div>
+      <p style="font-size:16px;color:var(--ink3);line-height:1.76;margin-bottom:28px;max-width:400px;margin-left:auto;margin-right:auto">You still decide. We make sure you understand what you're deciding — and why.</p>
+      <div class="card cp" style="max-width:420px;margin:0 auto 30px;text-align:left;border-left:3px solid var(--sagebd)"><p style="font-size:13.5px;color:var(--ink2);line-height:1.74">Your friend asks <strong style="color:var(--ink)">"which stock should I buy?"</strong> — that dependency is what we solve. After Clarity First, she no longer needs to ask anyone because she understands the decision herself.</p></div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:9px">
+        <button class="btn b-sage b-xl" onclick="go('onb1')">Let's start →</button>
+        <button class="btn b-text" onclick="skipToHome()">Skip — take me inside</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ONBOARDING — 6 QUESTIONS ══ -->
+<div class="view" id="view-onb1">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px">
+    <div style="max-width:460px;width:100%">
+      <div class="onb-prog"><div class="onb-pf" style="width:14%"></div></div>
+      <div class="eyebrow" style="margin-bottom:8px">1 of 6</div>
+      <div class="display" style="font-size:26px;color:var(--ink);margin-bottom:8px;line-height:1.25">First — what's your name?</div>
+      <p style="font-size:13.5px;color:var(--ink3);margin-bottom:20px;line-height:1.6">So the app actually feels like it's talking to you.</p>
+      <input class="s-input" type="text" id="user-name" placeholder="Your first name" style="font-size:16px;padding:13px 16px;margin-bottom:0">
+      <button class="btn b-sage b-full" style="margin-top:12px" onclick="saveName()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-onb2">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px">
+    <div style="max-width:460px;width:100%">
+      <div class="onb-prog"><div class="onb-pf" style="width:28%"></div></div>
+      <div class="eyebrow" style="margin-bottom:8px">2 of 6</div>
+      <div class="display" style="font-size:26px;color:var(--ink);margin-bottom:8px;line-height:1.25">Have you ever invested before?</div>
+      <p style="font-size:13.5px;color:var(--ink3);margin-bottom:20px;line-height:1.6">No right answer — just helps us know where to start with you.</p>
+      <button class="onb-opt" onclick="pick(this,'onb3','invest_never')">Never — I'm starting from zero</button>
+      <button class="onb-opt" onclick="pick(this,'onb3','invest_tried')">I've tried once or twice — not sure what I was doing</button>
+      <button class="onb-opt" onclick="pick(this,'onb3','invest_regular')">I invest sometimes — want to understand it better</button>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-onb3">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px">
+    <div style="max-width:460px;width:100%">
+      <div class="onb-prog"><div class="onb-pf" style="width:42%"></div></div>
+      <div class="eyebrow" style="margin-bottom:8px">3 of 6</div>
+      <div class="display" style="font-size:26px;color:var(--ink);margin-bottom:8px;line-height:1.25">Why do you want to start investing?</div>
+      <p style="font-size:13.5px;color:var(--ink3);margin-bottom:20px;line-height:1.6">This shapes how we explain things to you throughout.</p>
+      <button class="onb-opt" onclick="pick(this,'onb4','why_grow')">Grow my savings — money sitting idle feels wrong</button>
+      <button class="onb-opt" onclick="pick(this,'onb4','why_understand')">Understand what everyone's talking about</button>
+      <button class="onb-opt" onclick="pick(this,'onb4','why_wealth')">Build long-term wealth — thinking years ahead</button>
+      <button class="onb-opt" onclick="pick(this,'onb4','why_curious')">Honestly just curious — no pressure yet</button>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-onb4">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px">
+    <div style="max-width:460px;width:100%">
+      <div class="onb-prog"><div class="onb-pf" style="width:56%"></div></div>
+      <div class="eyebrow" style="margin-bottom:8px">4 of 6</div>
+      <div class="display" style="font-size:26px;color:var(--ink);margin-bottom:8px;line-height:1.25">Your investment dropped 20% for two months. What do you do?</div>
+      <p style="font-size:13.5px;color:var(--ink3);margin-bottom:20px;line-height:1.6">Be honest — this tells us how to frame risk for you.</p>
+      <button class="onb-opt" onclick="pick(this,'onb5','risk_low')">Exit immediately — I can't handle seeing that</button>
+      <button class="onb-opt" onclick="pick(this,'onb5','risk_med')">Feel anxious but probably wait and see</button>
+      <button class="onb-opt" onclick="pick(this,'onb5','risk_high')">Stay calm — I'm thinking long-term anyway</button>
+      <button class="onb-opt" onclick="pick(this,'onb5','risk_unsure')">Honestly not sure yet</button>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-onb5">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px">
+    <div style="max-width:460px;width:100%">
+      <div class="onb-prog"><div class="onb-pf" style="width:70%"></div></div>
+      <div class="eyebrow" style="margin-bottom:8px">5 of 6</div>
+      <div class="display" style="font-size:26px;color:var(--ink);margin-bottom:8px;line-height:1.25">How much are you thinking of starting with?</div>
+      <p style="font-size:13.5px;color:var(--ink3);margin-bottom:20px;line-height:1.6">Helps us make sure our examples actually fit your situation.</p>
+      <button class="onb-opt" onclick="pick(this,'onb6','amt_small')">Under ₹5,000 — starting small</button>
+      <button class="onb-opt" onclick="pick(this,'onb6','amt_mid')">₹5,000 to ₹25,000</button>
+      <button class="onb-opt" onclick="pick(this,'onb6','amt_large')">More than ₹25,000</button>
+      <button class="onb-opt" onclick="pick(this,'onb6','amt_unsure')">Not sure yet — just exploring</button>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-onb6">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px">
+    <div style="max-width:460px;width:100%">
+      <div class="onb-prog"><div class="onb-pf" style="width:84%"></div></div>
+      <div class="eyebrow" style="margin-bottom:8px">6 of 6</div>
+      <div class="display" style="font-size:26px;color:var(--ink);margin-bottom:8px;line-height:1.25">Pick one company you already know something about.</div>
+      <p style="font-size:13.5px;color:var(--ink3);margin-bottom:20px;line-height:1.6">This becomes your first company to interpret. Pick what feels familiar.</p>
+      <div class="g2">
+        <div class="onb-opt" style="display:flex;align-items:center;gap:11px;padding:13px 16px" onclick="pickCompany(this,'Tata Motors','🚗','onb-sum')"><span style="font-size:20px">🚗</span><div><div style="font-size:13.5px;font-weight:600;color:var(--ink)">Tata Motors</div><div style="font-size:11px;color:var(--ink4)">Cars, SUVs, JLR</div></div></div>
+        <div class="onb-opt" style="display:flex;align-items:center;gap:11px;padding:13px 16px" onclick="pickCompany(this,'Zomato','🍕','onb-sum')"><span style="font-size:20px">🍕</span><div><div style="font-size:13.5px;font-weight:600;color:var(--ink)">Zomato</div><div style="font-size:11px;color:var(--ink4)">Food delivery</div></div></div>
+        <div class="onb-opt" style="display:flex;align-items:center;gap:11px;padding:13px 16px" onclick="pickCompany(this,'HDFC Bank','🏦','onb-sum')"><span style="font-size:20px">🏦</span><div><div style="font-size:13.5px;font-weight:600;color:var(--ink)">HDFC Bank</div><div style="font-size:11px;color:var(--ink4)">Banking & finance</div></div></div>
+        <div class="onb-opt" style="display:flex;align-items:center;gap:11px;padding:13px 16px" onclick="pickCompany(this,'Infosys','💻','onb-sum')"><span style="font-size:20px">💻</span><div><div style="font-size:13.5px;font-weight:600;color:var(--ink)">Infosys</div><div style="font-size:11px;color:var(--ink4)">IT services</div></div></div>
+        <div class="onb-opt" style="display:flex;align-items:center;gap:11px;padding:13px 16px" onclick="pickCompany(this,'Asian Paints','🎨','onb-sum')"><span style="font-size:20px">🎨</span><div><div style="font-size:13.5px;font-weight:600;color:var(--ink)">Asian Paints</div><div style="font-size:11px;color:var(--ink4)">Paints & coatings</div></div></div>
+        <div class="onb-opt" style="display:flex;align-items:center;gap:11px;padding:13px 16px" onclick="pickCompany(this,'IndiGo','✈️','onb-sum')"><span style="font-size:20px">✈️</span><div><div style="font-size:13.5px;font-weight:600;color:var(--ink)">IndiGo</div><div style="font-size:11px;color:var(--ink4)">Aviation</div></div></div>
+        <div class="onb-opt" style="display:flex;align-items:center;gap:11px;padding:13px 16px" onclick="pickCompany(this,'DMart','🛒','onb-sum')"><span style="font-size:20px">🛒</span><div><div style="font-size:13.5px;font-weight:600;color:var(--ink)">DMart</div><div style="font-size:11px;color:var(--ink4)">Retail & grocery</div></div></div>
+        <div class="onb-opt" style="display:flex;align-items:center;gap:11px;padding:13px 16px" onclick="pickCompany(this,'Reliance','⚡','onb-sum')"><span style="font-size:20px">⚡</span><div><div style="font-size:13.5px;font-weight:600;color:var(--ink)">Reliance</div><div style="font-size:11px;color:var(--ink4)">Energy, Jio, Retail</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ONBOARDING SUMMARY — AI GENERATED -->
+<div class="view" id="view-onb-sum">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px">
+    <div style="max-width:500px;width:100%">
+      <div class="onb-prog"><div class="onb-pf" style="width:100%"></div></div>
+      <div class="eyebrow ey-s" style="margin-bottom:9px">Your starting point</div>
+      <div class="display" style="font-size:28px;color:var(--ink);margin-bottom:6px;line-height:1.2" id="sum-headline">We've built your starting point.</div>
+      <p style="font-size:13.5px;color:var(--ink3);margin-bottom:22px;line-height:1.68">Tailored to where you actually are — not where you think you should be.</p>
+      <div class="card cp" style="margin-bottom:18px;border-left:3px solid var(--sagebd)">
+        <div id="sum-ai-text" style="font-family:'Fraunces',serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.6;margin-bottom:16px;min-height:60px">
+          <span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>
+        </div>
+        <div id="sum-bullets" style="display:flex;flex-direction:column;gap:10px;display:none">
+          <div style="display:flex;gap:11px;align-items:flex-start" id="sum-b1"><div style="font-size:15px;flex-shrink:0">🌱</div><div style="font-size:13px;color:var(--ink2);line-height:1.6"></div></div>
+          <div style="display:flex;gap:11px;align-items:flex-start" id="sum-b2"><div style="font-size:15px;flex-shrink:0">🧠</div><div style="font-size:13px;color:var(--ink2);line-height:1.6"></div></div>
+          <div style="display:flex;gap:11px;align-items:flex-start" id="sum-b3"><div style="font-size:15px;flex-shrink:0">🛡</div><div style="font-size:13px;color:var(--ink2);line-height:1.6"></div></div>
+        </div>
+      </div>
+      <button class="btn b-sage b-xl b-full" id="sum-cta" onclick="go('path-choice')" style="display:none">Let's go →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ PATH CHOICE ══ -->
+<div class="view" id="view-path-choice">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px">
+    <div style="max-width:520px;width:100%">
+      <div class="eyebrow ey-s" style="margin-bottom:9px">Where do you want to start?</div>
+      <div class="display" style="font-size:28px;color:var(--ink);margin-bottom:8px;line-height:1.25">Two ways in. Both lead to the same clarity.</div>
+      <p style="font-size:13.5px;color:var(--ink3);margin-bottom:26px;line-height:1.65">Start with whatever feels more natural to you right now.</p>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="tap-card" onclick="go('step1-company')" style="padding:22px 24px">
+          <div class="tap-card-icon">🏢</div>
+          <div class="tap-card-text">Start with a company you know</div>
+          <div class="tap-card-sub">Read the business first, then see what's happening around it in the market.</div>
+        </div>
+        <div class="tap-card" onclick="go('step1-macro')" style="padding:22px 24px">
+          <div class="tap-card-icon">🌐</div>
+          <div class="tap-card-text">Start with something that happened this week</div>
+          <div class="tap-card-sub">Read a market event first, then find companies directly affected by it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PATH A — COMPANY FIRST ══ -->
+<!-- Step 1A: Read company -->
+<div class="view" id="view-step1-company">
+  <div class="step-bar" id="sb-a">
+    <div class="step-item"><div class="step-dot sd-active">1</div><div class="step-label active">Read a Company</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">2</div><div class="step-label">Market Event</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">3</div><div class="step-label">Your Take</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">4</div><div class="step-label">Practice</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">5</div><div class="step-label">You're set</div></div>
+  </div>
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;margin-bottom:24px">
+      <div>
+        <div class="eyebrow" style="margin-bottom:6px">Step 1 of 5 — Read a Company</div>
+        <div class="display" style="font-size:32px;color:var(--ink);margin-bottom:5px" id="co-name-a">Tata Motors</div>
+        <div style="font-size:13.5px;color:var(--ink3)" id="co-desc-a">Makes cars, SUVs, trucks and buses — owns Jaguar Land Rover globally.</div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;padding-top:4px">
+        <button class="btn b-ghost b-sm" onclick="alert('Added!')">+ Watchlist</button>
+      </div>
+    </div>
+    <div class="human">The business behind <span id="co-name-inline-a">Tata Motors</span> is actually doing better than it looks at first. Here's what three signals tell you — in plain language.</div>
+    <div class="g3" style="margin-bottom:24px" id="sig-cards-a">
+      <div class="sig sig-s">
+        <div class="sig-lbl">Is the business doing well?</div>
+        <div class="sig-val">Yes — Strongly</div>
+        <div class="sig-body">Revenue growing 18% year-on-year. Operational profitability improved significantly. The core business is genuinely earning more from what it actually does.</div>
+        <div class="sig-conclusion" id="sig1-conclusion-a">
+          <span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>
+        </div>
+        <div style="margin-top:10px"><span class="tag ts">Strong ↑</span></div>
+      </div>
+      <div class="sig sig-a">
+        <div class="sig-lbl">Is there financial risk?</div>
+        <div class="sig-val">Medium — Watch It</div>
+        <div class="sig-body">The company has borrowed more than it owns outright. It can manage repayments today — but if borrowing costs rise, that pressure increases.</div>
+        <div class="sig-conclusion" id="sig2-conclusion-a">
+          <span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>
+        </div>
+        <div style="margin-top:10px"><span class="tag ta">Medium Risk ⚠</span></div>
+      </div>
+      <div class="sig sig-t">
+        <div class="sig-lbl">What does this mean for a decision?</div>
+        <div class="sig-val">Moderate Confidence</div>
+        <div class="sig-body">Good business performance, but the debt means this rewards patient investors most. Makes sense if you're thinking 12+ months.</div>
+        <div class="sig-conclusion" id="sig3-conclusion-a">
+          <span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>
+        </div>
+        <div style="margin-top:10px"><span class="tag tt">Moderate Confidence</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;padding:20px 0">
+      <div style="font-size:13px;color:var(--ink4);margin-bottom:14px">Now see what's happening around this company this week →</div>
+      <button class="btn b-sage b-xl" onclick="goStep('step2-macro-a','a')">See what's happening around it →</button>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- Step 2A: Macro event connected to company -->
+<div class="view" id="view-step2-macro-a">
+  <div class="step-bar">
+    <div class="step-item"><div class="step-dot sd-done">✓</div><div class="step-label done">Read a Company</div></div>
+    <div class="step-conn done"></div>
+    <div class="step-item"><div class="step-dot sd-active">2</div><div class="step-label active">Market Event</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">3</div><div class="step-label">Your Take</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">4</div><div class="step-label">Practice</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">5</div><div class="step-label">You're set</div></div>
+  </div>
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div class="eyebrow" style="margin-bottom:8px">Step 2 of 5 — One Thing That Happened This Week</div>
+    <div class="human">Companies don't exist in isolation. Something happened this week that directly affects <span id="co-name-macro-a">Tata Motors</span>. Here's both sides of what it means.</div>
+    <div class="card cp" style="margin-bottom:16px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px">
+        <div class="me-title">RBI holds interest rates steady — sixth consecutive pause</div>
+        <div class="tag ts" style="flex-shrink:0">Low Impact</div>
+      </div>
+      <div style="font-size:13px;color:var(--ink2);line-height:1.68;margin-bottom:12px">India's central bank kept borrowing costs unchanged. Widely expected. Positive stability for equity investors — no new pressure from the central bank.</div>
+      <div class="dual">
+        <div class="dual-s"><div class="dl-l" style="color:var(--sage)">What this supports</div><div class="dl-t">Stable rates are positive for debt-carrying companies. Banks see margin stability. A supportive backdrop for equities overall.</div></div>
+        <div class="dual-a"><div class="dl-l" style="color:var(--amber)">What this challenges</div><div class="dl-t">A prolonged pause may signal the RBI is cautious about growth. If they're holding because the economy is slowing, that's a less positive read for earnings growth.</div></div>
+      </div>
+      <div class="me-connect" id="macro-connect-a">
+        <span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>
+      </div>
+    </div>
+    <div style="text-align:center;padding:14px 0">
+      <button class="btn b-sage b-xl" onclick="goStep('step3-take','a')">Now — what do you think? →</button>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- ══ PATH B — MACRO FIRST ══ -->
+<div class="view" id="view-step1-macro">
+  <div class="step-bar">
+    <div class="step-item"><div class="step-dot sd-active">1</div><div class="step-label active">Market Event</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">2</div><div class="step-label">Pick a Company</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">3</div><div class="step-label">Your Take</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">4</div><div class="step-label">Practice</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">5</div><div class="step-label">You're set</div></div>
+  </div>
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div class="eyebrow" style="margin-bottom:8px">Step 1 of 5 — Something That Happened This Week</div>
+    <div class="human">Before picking a company, here's something that moved the market this week. Read both sides — then we'll show you which companies it directly affects.</div>
+    <div class="card cp" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px">
+        <div class="me-title">Government increases infrastructure spending by 15% in the budget</div>
+        <div class="tag ts" style="flex-shrink:0">Positive Signal</div>
+      </div>
+      <div style="font-size:13px;color:var(--ink2);line-height:1.68;margin-bottom:12px">Significantly higher investment committed to roads, railways and urban infrastructure — creating real, funded demand for construction materials and project companies over multiple years.</div>
+      <div class="dual">
+        <div class="dual-s"><div class="dl-l" style="color:var(--sage)">What this supports</div><div class="dl-t">Infrastructure cycles last 3–5 years once funded. Cement, steel and project companies see sustained demand. Government commitment gives visibility private spending doesn't.</div></div>
+        <div class="dual-a"><div class="dl-l" style="color:var(--amber)">What this challenges</div><div class="dl-t">Some of this may already be in current prices. Announced spending doesn't always translate to deployed spending on time — execution risk is real.</div></div>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--bd2)">
+        <div class="eyebrow" style="margin-bottom:6px">This event is affecting these companies right now</div>
+        <div style="font-size:13px;color:var(--ink4)">Pick one to read next →</div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px">
+      <div class="ci" onclick="pickCompanyB('Tata Motors','🚗')" style="background:var(--s2);border:1px solid var(--bd);border-radius:var(--r2)"><div class="ci-l"><div class="ci-logo">🚗</div><div><div class="ci-nm">Tata Motors</div><div class="ci-ds">Commercial vehicles benefit from infrastructure spending — trucks, buses, construction.</div></div></div><div style="color:var(--ink4);font-size:12px;flex-shrink:0">→</div></div>
+      <div class="ci" onclick="pickCompanyB('HDFC Bank','🏦')" style="background:var(--s2);border:1px solid var(--bd);border-radius:var(--r2)"><div class="ci-l"><div class="ci-logo">🏦</div><div><div class="ci-nm">HDFC Bank</div><div class="ci-ds">Infrastructure projects need financing. Banks with project lending benefit from the pipeline.</div></div></div><div style="color:var(--ink4);font-size:12px;flex-shrink:0">→</div></div>
+      <div class="ci" onclick="pickCompanyB('Asian Paints','🎨')" style="background:var(--s2);border:1px solid var(--bd);border-radius:var(--r2)"><div class="ci-l"><div class="ci-logo">🎨</div><div><div class="ci-nm">Asian Paints</div><div class="ci-ds">Construction activity directly drives paint demand — new buildings need coatings.</div></div></div><div style="color:var(--ink4);font-size:12px;flex-shrink:0">→</div></div>
+      <div class="ci" onclick="pickCompanyB('Reliance','⚡')" style="background:var(--s2);border:1px solid var(--bd);border-radius:var(--r2)"><div class="ci-l"><div class="ci-logo">⚡</div><div><div class="ci-nm">Reliance</div><div class="ci-ds">Energy and materials subsidiaries benefit from large-scale infrastructure buildout.</div></div></div><div style="color:var(--ink4);font-size:12px;flex-shrink:0">→</div></div>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- Step 2B: Read selected company -->
+<div class="view" id="view-step2-company-b">
+  <div class="step-bar">
+    <div class="step-item"><div class="step-dot sd-done">✓</div><div class="step-label done">Market Event</div></div>
+    <div class="step-conn done"></div>
+    <div class="step-item"><div class="step-dot sd-active">2</div><div class="step-label active">Read a Company</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">3</div><div class="step-label">Your Take</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">4</div><div class="step-label">Practice</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">5</div><div class="step-label">You're set</div></div>
+  </div>
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div class="eyebrow" style="margin-bottom:8px">Step 2 of 5 — Read the Company</div>
+    <div class="display" style="font-size:32px;color:var(--ink);margin-bottom:5px" id="co-name-b">Tata Motors</div>
+    <div style="font-size:13.5px;color:var(--ink3);margin-bottom:18px" id="co-desc-b">Makes cars, SUVs, trucks and buses — owns Jaguar Land Rover globally.</div>
+    <div class="human">You read the market event. Now here's the company behind the name — three signals, plain language.</div>
+    <div class="g3" style="margin-bottom:22px">
+      <div class="sig sig-s"><div class="sig-lbl">Is the business doing well?</div><div class="sig-val">Yes — Strongly</div><div class="sig-body">Revenue growing 18% year-on-year. Operational profitability improved significantly.</div><div class="sig-conclusion" id="sig1-conclusion-b"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></div><div style="margin-top:10px"><span class="tag ts">Strong ↑</span></div></div>
+      <div class="sig sig-a"><div class="sig-lbl">Is there financial risk?</div><div class="sig-val">Medium — Watch It</div><div class="sig-body">The company has borrowed more than it owns outright. Can manage today — sensitive to rate changes.</div><div class="sig-conclusion" id="sig2-conclusion-b"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></div><div style="margin-top:10px"><span class="tag ta">Medium Risk ⚠</span></div></div>
+      <div class="sig sig-t"><div class="sig-lbl">What does this mean for a decision?</div><div class="sig-val">Moderate Confidence</div><div class="sig-body">Good business, manageable risk. Rewards patient investors with a 12+ month view.</div><div class="sig-conclusion" id="sig3-conclusion-b"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></div><div style="margin-top:10px"><span class="tag tt">Moderate Confidence</span></div></div>
+    </div>
+    <div style="text-align:center;padding:14px 0">
+      <button class="btn b-sage b-xl" onclick="goStep('step3-take','b')">Now — what do you think? →</button>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- ══ STEP 3 — THREE STATEMENT TAP (BOTH PATHS) ══ -->
+<div class="view" id="view-step3-take">
+  <div class="step-bar">
+    <div class="step-item"><div class="step-dot sd-done">✓</div><div class="step-label done">Done</div></div>
+    <div class="step-conn done"></div>
+    <div class="step-item"><div class="step-dot sd-done">✓</div><div class="step-label done">Done</div></div>
+    <div class="step-conn done"></div>
+    <div class="step-item"><div class="step-dot sd-active">3</div><div class="step-label active">Your Take</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">4</div><div class="step-label">Practice</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">5</div><div class="step-label">You're set</div></div>
+  </div>
+  <div style="min-height:calc(100vh - 56px);display:flex;align-items:center;justify-content:center;padding:60px 24px">
+    <div style="max-width:480px;width:100%">
+      <div class="eyebrow" style="margin-bottom:9px">Step 3 of 5 — Your Take</div>
+      <div class="display" style="font-size:26px;color:var(--ink);margin-bottom:8px;line-height:1.25">You've read the signals.<br>What's your gut feeling about <span id="co-name-take">this company</span>?</div>
+      <p style="font-size:13.5px;color:var(--ink3);margin-bottom:22px;line-height:1.65">One tap. No wrong answer — this is just your honest read right now.</p>
+      <div class="tap-card" id="tap1" onclick="selectTap(0)">
+        <div class="tap-card-icon">🟢</div>
+        <div class="tap-card-text">This looks promising — I want to watch it.</div>
+        <div class="tap-card-sub">Something about the overall picture feels worth following.</div>
+      </div>
+      <div class="tap-card" id="tap2" onclick="selectTap(1)">
+        <div class="tap-card-icon">🟡</div>
+        <div class="tap-card-text">I'm not sure yet — something feels uncertain.</div>
+        <div class="tap-card-sub">I understand pieces of it but the full picture isn't clear to me yet.</div>
+      </div>
+      <div class="tap-card" id="tap3" onclick="selectTap(2)">
+        <div class="tap-card-icon">🔴</div>
+        <div class="tap-card-text">This doesn't feel right for me right now.</div>
+        <div class="tap-card-sub">The risk level or the timing doesn't match where I am.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STEP 4 — PRACTICE INVESTMENT ══ -->
+<div class="view" id="view-step4-practice">
+  <div class="step-bar">
+    <div class="step-item"><div class="step-dot sd-done">✓</div><div class="step-label done">Done</div></div>
+    <div class="step-conn done"></div>
+    <div class="step-item"><div class="step-dot sd-done">✓</div><div class="step-label done">Done</div></div>
+    <div class="step-conn done"></div>
+    <div class="step-item"><div class="step-dot sd-done">✓</div><div class="step-label done">Your Take</div></div>
+    <div class="step-conn done"></div>
+    <div class="step-item"><div class="step-dot sd-active">4</div><div class="step-label active">Practice</div></div>
+    <div class="step-conn"></div>
+    <div class="step-item"><div class="step-dot sd-todo">5</div><div class="step-label">You're set</div></div>
+  </div>
+  <div style="min-height:calc(100vh - 56px);display:flex;align-items:center;justify-content:center;padding:60px 24px">
+    <div style="max-width:480px;width:100%">
+      <div class="eyebrow" style="margin-bottom:9px">Step 4 of 5 — Practice Investment</div>
+      <div class="display" style="font-size:26px;color:var(--ink);margin-bottom:8px;line-height:1.25">Put your read on record.</div>
+      <p style="font-size:13.5px;color:var(--ink3);margin-bottom:16px;line-height:1.65">No real money. Just your reasoning tracked over time. When the period closes, we'll show you exactly what your read got right and what it missed.</p>
+      <div id="step4-cm-card" style="background:linear-gradient(145deg,#0D1E3A,#080C14);border:1px solid var(--sagebd);border-radius:var(--r);padding:18px 20px;margin-bottom:18px;display:none">
+        <div class="eyebrow ey-s" style="margin-bottom:7px">Your Clarity Moment</div>
+        <div style="font-family:'Fraunces',serif;font-size:15px;font-style:italic;color:var(--ink);line-height:1.55" id="step4-cm-text"></div>
+      </div>
+      <div class="s-label">Practice amount (₹)</div>
+      <input class="s-input" type="number" id="step4-amt" placeholder="e.g. 5000">
+      <div class="s-label">How long are you giving this?</div>
+      <select class="s-input" id="step4-hor"><option value="">Select time horizon</option><option>3 months</option><option>6 months</option><option>12 months</option><option>18+ months</option></select>
+      <button class="btn b-sage b-xl b-full" onclick="confirmStep4()">Start my practice investment →</button>
+      <button class="btn b-text b-full" style="margin-top:8px" onclick="go('step5-set')">Skip for now</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STEP 5 — YOU'RE SET ══ -->
+<div class="view" id="view-step5-set">
+  <div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:80px 24px;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 55% 45% at 50% 42%,rgba(77,158,255,.07) 0%,transparent 65%);pointer-events:none"></div>
+    <div style="max-width:460px;width:100%;text-align:center;position:relative;z-index:1">
+      <div style="font-size:36px;margin-bottom:16px">✦</div>
+      <div class="display" style="font-size:32px;color:var(--ink);margin-bottom:10px;line-height:1.2" id="step5-name-msg">Your first read is live.</div>
+      <p style="font-size:14px;color:var(--ink3);line-height:1.74;margin-bottom:28px">We'll let you know when something changes that affects your read — not a price alert, something that actually matters to the reasoning behind it.</p>
+      <div class="card cp" style="text-align:left;margin-bottom:22px">
+        <div class="eyebrow" style="margin-bottom:13px">What happens from here</div>
+        <div style="display:flex;flex-direction:column;gap:11px">
+          <div style="display:flex;gap:11px;align-items:flex-start"><div style="font-size:14px;flex-shrink:0">📊</div><div style="font-size:13px;color:var(--ink2);line-height:1.6">Discover more companies — start building your watchlist.</div></div>
+          <div style="display:flex;gap:11px;align-items:flex-start"><div style="font-size:14px;flex-shrink:0">🌐</div><div style="font-size:13px;color:var(--ink2);line-height:1.6">Read market events — connect what's happening to what you're watching.</div></div>
+          <div style="display:flex;gap:11px;align-items:flex-start"><div style="font-size:14px;flex-shrink:0">🪞</div><div style="font-size:13px;color:var(--ink2);line-height:1.6">After your practice investment closes, we'll show you exactly how your read held up.</div></div>
+        </div>
+      </div>
+      <button class="btn b-sage b-xl b-full" onclick="completeFirstRun()">Take me inside →</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ RE-ENTRY SCREEN ══ -->
+<div class="view" id="view-reentry">
+  <div class="reentry-wrap">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse 50% 45% at 50% 44%,rgba(77,158,255,.07) 0%,transparent 68%);pointer-events:none"></div>
+    <div style="text-align:center;position:relative;z-index:1;max-width:460px">
+      <div style="font-family:'Fraunces',serif;font-size:13px;font-weight:300;color:var(--ink3);margin-bottom:10px" id="reentry-name"></div>
+      <div class="display" style="font-size:clamp(28px,4.5vw,44px);color:var(--ink);margin-bottom:14px;line-height:1.2" id="reentry-msg">Something changed that's worth knowing about.</div>
+      <div style="font-size:14px;color:var(--ink3);margin-bottom:28px;line-height:1.68" id="reentry-sub">Your Tata Motors read has been live for 3 days. One macro event this week connects directly to it.</div>
+      <button class="btn b-sage b-xl" onclick="go('home')" id="reentry-cta">Show me →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ HOME ══ -->
+<div class="view" id="view-home">
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:13px;margin-bottom:24px">
+      <div>
+        <div class="display" style="font-size:28px;color:var(--ink);margin-bottom:3px" id="home-greeting">Good morning.</div>
+        <div style="font-size:13px;color:var(--ink4)" id="home-date">Monday, 9 March 2026 · Week 3 of your journey</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:7px;background:var(--s2);border:1px solid var(--bd);border-radius:100px;padding:5px 12px;font-size:12px;color:var(--ink3)"><div style="width:5px;height:5px;border-radius:50%;background:var(--sage);animation:pulse 3s ease-in-out infinite"></div>Markets open</div>
+    </div>
+    <div class="card cp" style="display:flex;align-items:center;gap:13px;margin-bottom:14px;cursor:pointer;background:var(--tealdim);border-color:var(--tealbd)" onclick="go('macro')">
+      <div style="font-size:19px;flex-shrink:0">🌐</div>
+      <div style="flex:1"><div class="eyebrow ey-t" style="margin-bottom:2px">Today's Pulse</div><div style="font-size:13px;color:var(--ink2);line-height:1.55">RBI held interest rates steady — sixth pause. Markets calm. No immediate action needed from you.</div></div>
+      <div class="tag ts" style="flex-shrink:0">No action needed</div>
+      <div style="color:var(--teal);font-size:13px;flex-shrink:0">→</div>
+    </div>
+    <div class="g2" style="margin-bottom:14px">
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:12px 15px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center"><div style="font-size:13px;font-weight:600;color:var(--ink)">Your Watchlist</div><button class="btn b-text b-sm" style="color:var(--sage);padding:3px 7px;font-size:11px" onclick="go('discover')">+ Add</button></div>
+        <div style="padding:4px 5px">
+          <div class="wli" onclick="go('stock')"><div style="display:flex;align-items:center;gap:8px"><div class="wli-logo">🚗</div><div><div class="wli-nm">Tata Motors</div><div class="wli-sig">🟡 Your read is holding</div></div></div><div style="text-align:right"><div class="wli-up">▲ 2.1%</div><div style="font-size:10px;color:var(--ink4)">12 days</div></div></div>
+          <div class="wli"><div style="display:flex;align-items:center;gap:8px"><div class="wli-logo">🍕</div><div><div class="wli-nm">Zomato</div><div class="wli-sig">🟢 Operationally strong</div></div></div><div style="text-align:right"><div class="wli-up">▲ 0.8%</div><div style="font-size:10px;color:var(--ink4)">8 days</div></div></div>
+          <div class="wli"><div style="display:flex;align-items:center;gap:8px"><div class="wli-logo">🎨</div><div><div class="wli-nm">Asian Paints</div><div class="wli-sig">🔴 Input costs rising</div></div></div><div style="text-align:right"><div class="wli-dn">▼ 1.2%</div><div style="font-size:10px;color:var(--ink4)">5 days</div></div></div>
+        </div>
+      </div>
+      <div class="card" style="padding:0;overflow:hidden">
+        <div style="padding:12px 15px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center"><div style="font-size:13px;font-weight:600;color:var(--ink)">Your Journey</div><button class="btn b-text b-sm" style="color:var(--ink4);padding:3px 7px;font-size:11px" onclick="go('profile')">View →</button></div>
+        <div style="padding:16px">
+          <div style="margin-bottom:14px"><div class="prog"><div class="prog-f" style="width:35%"></div></div><div style="font-size:11px;color:var(--ink4);margin-top:3px">35% through beginner path</div></div>
+          <div class="ct-item"><div class="ct-dot ct-done">✓</div><div><div class="ct-date">Week 1</div><div class="ct-text">Interpreting company health in plain language.</div></div></div>
+          <div class="ct-item"><div class="ct-dot ct-done">✓</div><div><div class="ct-date">Week 2</div><div class="ct-text">Connecting macro events to your watchlist.</div></div></div>
+          <div class="ct-item"><div class="ct-dot ct-active">→</div><div><div class="ct-date">Week 3 — Now</div><div class="ct-text">Entry & exit thinking — when to act, when to wait.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="eyebrow" style="margin-bottom:10px">Quick actions</div>
+    <div class="g4">
+      <div class="sc" onclick="go('discover')"><div class="sc-ico">◎</div><div class="sc-nm">Discover</div><div class="sc-cnt">Start with what you know</div></div>
+      <div class="sc" onclick="go('macro')"><div class="sc-ico">◈</div><div class="sc-nm">Market Events</div><div class="sc-cnt">What's moving & why</div></div>
+      <div class="sc" onclick="openModal()"><div class="sc-ico">◻</div><div class="sc-nm">Practice</div><div class="sc-cnt">Test your read</div></div>
+      <div class="sc" onclick="go('profile')"><div class="sc-ico">◉</div><div class="sc-nm">My Clarity</div><div class="sc-cnt">See your growth</div></div>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- ══ DISCOVER ══ -->
+<div class="view" id="view-discover">
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div style="margin-bottom:22px"><div class="display" style="font-size:30px;color:var(--ink);margin-bottom:6px">What kind of company interests you?</div><div style="font-size:13.5px;color:var(--ink4)">Start with what's familiar. Everything interpreted in plain language.</div></div>
+    <div style="display:flex;align-items:center;gap:9px;background:var(--s2);border:1px solid var(--bd);border-radius:var(--r2);padding:10px 14px;margin-bottom:24px;max-width:340px"><span style="color:var(--ink4);font-size:14px">⌕</span><span style="font-size:13px;color:var(--ink4)">Search by company name...</span></div>
+    <div class="eyebrow" style="margin-bottom:5px">Signal strength by sector</div>
+    <div style="font-size:11px;color:var(--ink4);margin-bottom:11px">Green = strong fundamentals · Amber = moderate · Red = pressure</div>
+    <div class="heatmap">
+      <div class="hm hm-s" onclick="go('stock')"><div class="hm-ico">🏦</div><div class="hm-nm">Banks & Money</div><div class="hm-sig" style="color:var(--sage)">Strong</div><div class="hm-cnt">12 companies</div></div>
+      <div class="hm hm-s" onclick="go('stock')"><div class="hm-ico">🚗</div><div class="hm-nm">Cars & Transport</div><div class="hm-sig" style="color:var(--sage)">Strong</div><div class="hm-cnt">8 companies</div></div>
+      <div class="hm hm-m" onclick="go('stock')"><div class="hm-ico">🛒</div><div class="hm-nm">Food & Consumer</div><div class="hm-sig" style="color:var(--amber)">Moderate</div><div class="hm-cnt">15 companies</div></div>
+      <div class="hm hm-c" onclick="go('stock')"><div class="hm-ico">💻</div><div class="hm-nm">Technology</div><div class="hm-sig" style="color:var(--risk)">Under pressure</div><div class="hm-cnt">10 companies</div></div>
+      <div class="hm hm-s" onclick="go('stock')"><div class="hm-ico">🏗</div><div class="hm-nm">Infrastructure</div><div class="hm-sig" style="color:var(--sage)">Govt tailwind</div><div class="hm-cnt">11 companies</div></div>
+      <div class="hm hm-m" onclick="go('stock')"><div class="hm-ico">💊</div><div class="hm-nm">Healthcare</div><div class="hm-sig" style="color:var(--amber)">Moderate</div><div class="hm-cnt">9 companies</div></div>
+      <div class="hm hm-s" onclick="go('stock')"><div class="hm-ico">⚡</div><div class="hm-nm">Energy & Power</div><div class="hm-sig" style="color:var(--sage)">Strong</div><div class="hm-cnt">7 companies</div></div>
+      <div class="hm hm-m" onclick="go('stock')"><div class="hm-ico">🎨</div><div class="hm-nm">Paints & Materials</div><div class="hm-sig" style="color:var(--amber)">Watch costs</div><div class="hm-cnt">5 companies</div></div>
+    </div>
+    <div style="margin-bottom:24px"><div class="eyebrow" style="margin-bottom:11px">Companies you use every day</div><div style="display:flex;flex-wrap:wrap;gap:8px"><button class="chip" onclick="go('stock')">🚗 Tata Motors</button><button class="chip" onclick="go('stock')">🍕 Zomato</button><button class="chip" onclick="go('stock')">🏦 HDFC Bank</button><button class="chip" onclick="go('stock')">🎨 Asian Paints</button><button class="chip" onclick="go('stock')">💻 Infosys</button><button class="chip" onclick="go('stock')">📱 Reliance Jio</button><button class="chip" onclick="go('stock')">✈️ IndiGo</button><button class="chip" onclick="go('stock')">🛒 DMart</button></div></div>
+    <div class="eyebrow" style="margin-bottom:11px">By your comfort level</div>
+    <div class="g3"><div class="rc" onclick="go('stock')"><div class="rc-ttl">🪨 Stable & Steady</div><div class="rc-dsc">Established companies, consistent performance. Good for patience-first investors.</div></div><div class="rc" onclick="go('stock')"><div class="rc-ttl">📈 Growing but Volatile</div><div class="rc-dsc">Newer companies growing fast. Price moves more — rewards long-term thinking.</div></div><div class="rc" onclick="go('stock')"><div class="rc-ttl">⚖️ In Between</div><div class="rc-dsc">Established businesses still growing. Sweet spot for most first-time investors.</div></div></div>
+  </div></div></div>
+</div>
+
+
+<!-- ══ STOCK PAGE — FULL TABBED ══ -->
+<div class="view" id="view-stock">
+  <div class="page">
+    <div style="background:linear-gradient(160deg,#0D1830 0%,#080C14 65%);border-bottom:1px solid var(--bd);padding:32px 0 0;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background:radial-gradient(ellipse 48% 62% at 76% 50%,rgba(77,158,255,.06) 0%,transparent 70%);pointer-events:none"></div>
+      <div class="wrap" style="position:relative;z-index:1">
+        <button class="btn b-text" style="padding:0;color:var(--ink4);font-size:12px;margin-bottom:11px" onclick="go('discover')">← Discover</button>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:13px;padding-bottom:18px">
+          <div><div class="display" style="font-size:38px;color:var(--ink);margin-bottom:3px">Tata Motors</div><div style="font-size:13px;color:var(--ink3)">Makes cars, SUVs, trucks and buses — owns Jaguar Land Rover globally.</div></div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center;padding-top:4px">
+            <button class="btn b-ghost b-sm" onclick="alert('Added!')">+ Watchlist</button>
+            <button class="btn b-ghost b-sm" onclick="stockTab('entry')">Entry & Exit →</button>
+            <button class="btn b-sage b-sm" onclick="openModal()">Practice Investment</button>
+          </div>
+        </div>
+      </div>
+      <div class="stab-bar" style="top:56px">
+        <div class="stab on" onclick="stockTab('overview')">Overview</div>
+        <div class="stab" onclick="stockTab('metrics')">Deep Metrics</div>
+        <div class="stab" onclick="stockTab('timeline')">Signal Timeline</div>
+        <div class="stab" onclick="stockTab('entry')">Entry & Exit</div>
+        <div class="stab" onclick="stockTab('thinking')">Your Thinking</div>
+      </div>
+    </div>
+
+    <div class="stab-panel on" id="sp-overview">
+      <div class="sec-sm"><div class="wrap">
+        <div class="human">The business behind Tata Motors is actually doing better than it looks at first. Here's what three signals say — and what they mean for you specifically.</div>
+        <div class="g3" style="margin-bottom:22px">
+          <div class="sig sig-s"><div class="sig-lbl">Is the business doing well?</div><div class="sig-val">Yes — Strongly</div><div class="sig-body">Revenue growing 18% year-on-year. Operational profitability improved significantly. The core business is genuinely earning more from what it actually does.</div><div class="sig-conclusion">The business is on a genuine upward trajectory — not a one-quarter surprise. For a patient investor this is the kind of signal worth building a view around.</div><div style="margin-top:10px"><span class="tag ts">Strong ↑</span></div></div>
+          <div class="sig sig-a"><div class="sig-lbl">Is there financial risk?</div><div class="sig-val">Medium — Watch It</div><div class="sig-body">The company has borrowed more than it owns outright. It can manage repayments today — but if borrowing costs rise, that pressure increases.</div><div class="sig-conclusion">This is the one number to watch most closely. If it improves next quarter your read strengthens significantly. If it rises, the risk picture changes.</div><div style="margin-top:10px"><span class="tag ta">Medium Risk ⚠</span></div></div>
+          <div class="sig sig-t"><div class="sig-lbl">What does this mean for a decision?</div><div class="sig-val">Moderate Confidence</div><div class="sig-body">Good business performance, but the debt means this rewards patient investors most. Makes sense if you're thinking 12+ months.</div><div class="sig-conclusion">Worth watching carefully. Not a reason to rush in, not a reason to walk away. The right question is whether you're comfortable with a 12+ month view while the debt picture clears.</div><div style="margin-top:10px"><span class="tag tt">Moderate Confidence</span></div></div>
+        </div>
+        <div class="g32">
+          <div class="conf"><div class="conf-v">Moderate Confidence</div><div class="conf-bar"><div class="conf-fill" style="width:58%"></div></div><div class="conf-t">Strong business, manageable risk. Rewards patient thinking over urgency. Best for someone comfortable holding 12+ months while watching quarterly debt reduction.</div></div>
+          <div class="card cp"><div class="eyebrow" style="margin-bottom:11px">What to Watch Next</div><div style="display:flex;flex-direction:column;gap:10px">
+            <div style="display:flex;gap:9px;align-items:flex-start"><div style="font-size:13px;flex-shrink:0">📅</div><div><div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:1px">Next quarterly results</div><div style="font-size:11.5px;color:var(--ink3);line-height:1.5">If D/E falls below 1.5×, risk signal improves. Track this above all others.</div></div></div>
+            <div style="display:flex;gap:9px;align-items:flex-start"><div style="font-size:13px;flex-shrink:0">🌍</div><div><div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:1px">JLR global sales</div><div style="font-size:11.5px;color:var(--ink3);line-height:1.5">UK and Europe performance directly affects overall earnings.</div></div></div>
+            <div style="display:flex;gap:9px;align-items:flex-start"><div style="font-size:13px;flex-shrink:0">💰</div><div><div style="font-size:12px;font-weight:600;color:var(--ink);margin-bottom:1px">RBI interest decisions</div><div style="font-size:11.5px;color:var(--ink3);line-height:1.5">Rate rises amplify the debt risk — repayments become more expensive.</div></div></div>
+          </div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="stab-panel" id="sp-metrics">
+      <div class="sec-sm"><div class="wrap">
+        <div class="human">Every number below is a question the business is answering. Tap any one to see what it actually means, why it matters, and what it means for your decision.</div>
+        <div class="mb" onclick="toggleMb(this)"><div class="mb-head"><div class="mb-q">Is the company growing?</div><div class="mb-right"><div class="mb-num">+18%</div><div class="mb-chev">▼</div></div></div><div class="mb-body"><div class="mb-ctx">Revenue growth year-on-year</div><div class="mb-grid"><div><div class="mb-cl">What this means</div><div class="mb-ct">The company sold and earned 18% more than last year. Real growth — not accounting tricks.</div></div><div><div class="mb-cl">Why it matters</div><div class="mb-ct">A growing business provides a healthier foundation. Revenue is the engine that drives everything else.</div></div><div><div class="mb-cl">Decision impact</div><div class="mb-ct">Strong signal for long-term holders.</div></div></div><div class="mb-verdict">For you right now — revenue growth this strong confirms the core business is working. It's the most positive signal on this page.</div></div></div>
+        <div class="mb" onclick="toggleMb(this)"><div class="mb-head"><div class="mb-q">Is the core business profitable?</div><div class="mb-right"><div class="mb-num">11.4%</div><div class="mb-chev">▼</div></div></div><div class="mb-body"><div class="mb-ctx">EBITDA Margin — up from 7.2% last year</div><div class="mb-grid"><div><div class="mb-cl">What this means</div><div class="mb-ct">After paying for manufacturing and operations, the company keeps 11.4p per rupee — significantly more than before.</div></div><div><div class="mb-cl">Why it matters</div><div class="mb-ct">Operational profit means the business model is working — not surviving on one-off gains.</div></div><div><div class="mb-cl">Decision impact</div><div class="mb-ct">This kind of improvement compounds for patient holders.</div></div></div><div class="mb-verdict">For you right now — this improvement is the reason to take this company seriously. A margin jumping from 7% to 11% in one year is meaningful and hard to fake.</div></div></div>
+        <div class="mb" onclick="toggleMb(this)"><div class="mb-head"><div class="mb-q">Is the valuation reasonable?</div><div class="mb-right"><div class="mb-num">P/E 22.4×</div><div class="mb-chev">▼</div></div></div><div class="mb-body"><div class="mb-ctx">Investors paying 22.4 times annual earnings. Sector average ~18×</div><div class="mb-grid"><div><div class="mb-cl">What this means</div><div class="mb-ct">The market is paying a slight premium — reflecting expectations of continued improvement.</div></div><div><div class="mb-cl">Why it matters</div><div class="mb-ct">High expectations are priced in. If growth slows, the price may correct.</div></div><div><div class="mb-cl">Decision impact</div><div class="mb-ct">Not cheap, not overpriced. Fair entry for a patient investor.</div></div></div><div class="mb-verdict">For you right now — you're not getting a bargain, but you're not overpaying either. The premium over the sector average is modest enough to be justified by the margin improvement.</div></div></div>
+        <div class="mb" onclick="toggleMb(this)"><div class="mb-head"><div class="mb-q">How much has the company borrowed?</div><div class="mb-right"><div class="mb-num">D/E 1.82×</div><div class="mb-chev">▼</div></div></div><div class="mb-body"><div class="mb-ctx">Debt to equity ratio. Industry average ~0.8×</div><div class="mb-grid"><div><div class="mb-cl">What this means</div><div class="mb-ct">The company has borrowed 1.82 rupees for every rupee it owns — well above sector average.</div></div><div><div class="mb-cl">Why it matters</div><div class="mb-ct">Higher borrowing means higher interest payments. If rates rise, profits get squeezed faster.</div></div><div><div class="mb-cl">Decision impact</div><div class="mb-ct">Main risk factor. Needs monitoring every quarter.</div></div></div><div class="mb-verdict">For you right now — this is the number that earns this company a "medium risk" label. Everything else looks good. This is the one thing that could change the story if it gets worse.</div></div></div>
+        <div class="mb" onclick="toggleMb(this)"><div class="mb-head"><div class="mb-q">Can it comfortably repay what it owes?</div><div class="mb-right"><div class="mb-num">ICR 3.2×</div><div class="mb-chev">▼</div></div></div><div class="mb-body"><div class="mb-ctx">Interest Coverage Ratio — minimum healthy: 2×</div><div class="mb-grid"><div><div class="mb-cl">What this means</div><div class="mb-ct">The company earns 3.2 times more than it needs to pay in interest. Cushion exists — not huge.</div></div><div><div class="mb-cl">Why it matters</div><div class="mb-ct">If earnings dip or rates rise, pressure increases quickly. A real constraint on financial flexibility.</div></div><div><div class="mb-cl">Decision impact</div><div class="mb-ct">Acceptable but not comfortable. Watch quarterly.</div></div></div><div class="mb-verdict">For you right now — this is okay but not reassuring. It's above the healthy minimum, which matters. But two bad quarters could change that picture quickly.</div></div></div>
+        <div class="mb" onclick="toggleMb(this)"><div class="mb-head"><div class="mb-q">Is actual cash coming in?</div><div class="mb-right"><div class="mb-num">₹3,200 Cr</div><div class="mb-chev">▼</div></div></div><div class="mb-body"><div class="mb-ctx">Operating cash flow — positive</div><div class="mb-grid"><div><div class="mb-cl">What this means</div><div class="mb-ct">The company is generating real cash after paying all operating expenses. Profit on paper doesn't always mean cash in hand — here it does.</div></div><div><div class="mb-cl">Why it matters</div><div class="mb-ct">Real cash flow means the business can invest and repay debt. Companies that earn profit but generate no cash are fragile.</div></div><div><div class="mb-cl">Decision impact</div><div class="mb-ct">Reduces risk. Cash generation gives durability.</div></div></div><div class="mb-verdict">For you right now — this is quietly the most reassuring number on this page. It means the company isn't just reporting profits — it's actually collecting money. That matters when debt is elevated.</div></div></div>
+      </div></div>
+    </div>
+
+    <div class="stab-panel" id="sp-timeline">
+      <div class="sec-sm"><div class="wrap">
+        <div class="human">Not just a snapshot of today. Here's how the signals have actually changed since you first looked at this company — and what each shift meant for your read.</div>
+        <div class="tl">
+          <div class="tl-item"><div class="tl-dot tld-s"></div><div class="tl-date">Mar 2, 2026 — Latest</div><div class="tl-title">Quarterly results confirmed — operational improvement real</div><div class="tl-body">Revenue up 18% YoY, EBITDA margin improved from 7.2% to 11.4%. The core business signal you first interpreted was confirmed by actual numbers. JLR performance was the key driver.</div><div class="tl-tags"><span class="tag ts">Operational: Strong ↑</span><span class="tag tt">Debt: Still Medium</span></div></div>
+          <div class="tl-item"><div class="tl-dot tld-t"></div><div class="tl-date">Feb 25, 2026</div><div class="tl-title">JLR EV strategy announced positively</div><div class="tl-body">Not a fundamental change — but reduced one tail risk and gave the read more support. Market reacted with modest price appreciation not captured in original entry reasoning.</div><div class="tl-tags"><span class="tag tt">Tailwind added</span><span class="tag tn">Temporary</span></div></div>
+          <div class="tl-item"><div class="tl-dot tld-n"></div><div class="tl-date">Feb 4, 2026</div><div class="tl-title">RBI held interest rates — sixth pause</div><div class="tl-body">Stable rates directly help Tata Motors because of its elevated debt levels. Each rate-hold reduces near-term repayment pressure. This improved the financial risk picture slightly.</div><div class="tl-tags"><span class="tag ts">Debt risk: Slightly reduced</span></div></div>
+          <div class="tl-item"><div class="tl-dot tld-a"></div><div class="tl-date">Jan 20, 2026</div><div class="tl-title">Oil spike — limited direct impact</div><div class="tl-body">Rising crude affected aviation and paints heavily. For Tata Motors, impact is indirect — raw material costs for vehicles rise modestly, but not the primary cost driver. Monitored, not alarming.</div><div class="tl-tags"><span class="tag ta">Minor impact — monitored</span></div></div>
+          <div class="tl-item"><div class="tl-dot tld-n"></div><div class="tl-date">Jan 8, 2026 — When you first looked</div><div class="tl-title">Your first read — Financial Risk was High</div><div class="tl-body">When you first interpreted Tata Motors, D/E was at 2.1× and risk read High. Since then, improving cash flow and stable rates moved it to Medium. The story has genuinely improved since you first saw it.</div><div class="tl-tags"><span class="tag ta">Then: Risk High</span><span class="tag ts">Now: Risk Medium ↑</span></div></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="stab-panel" id="sp-entry">
+      <div class="sec-sm"><div class="wrap">
+        <div class="g2">
+          <div>
+            <div class="display" style="font-size:19px;color:var(--ink);margin-bottom:4px">Is this a good time to enter?</div>
+            <div style="font-size:13px;color:var(--ink4);margin-bottom:16px">No buy or sell signals. Structured interpretation only.</div>
+            <div class="card cp" style="margin-bottom:12px">
+              <div class="edr"><div class="edr-ico">📍</div><div><div class="edr-q">Current movement</div><div class="edr-a">Price moved up modestly over the last 5 trading days — mid-range of the past 3 months.</div></div></div>
+              <div class="edr"><div class="edr-ico">🔍</div><div><div class="edr-q">What is driving it?</div><div class="edr-a">Predominantly fundamentals — actual business improvement from quarterly earnings, not speculation or social media momentum.</div></div></div>
+              <div class="edr"><div class="edr-ico">📊</div><div><div class="edr-q">How does today compare?</div><div class="edr-a">Mid-range of the last 3 months. Not at a recent high, not at a low signalling distress.</div></div></div>
+            </div>
+            <div class="ez ez-neu"><div class="ez-l">Entry Zone</div><div class="ez-v">Neutral — Fair Value</div><div class="ez-t">Price reflects the business fairly today. Reasonable for someone with a 12+ month view and conviction in the read.</div></div>
+            <div class="conf"><div class="conf-v">Confidence: Moderate</div><div class="conf-bar"><div class="conf-fill" style="width:52%"></div></div><div class="conf-t">The key is willingness to hold through short-term movement while the debt picture clarifies over the next 1–2 quarters.</div></div>
+          </div>
+          <div>
+            <div class="display" style="font-size:19px;color:var(--ink);margin-bottom:4px">When does your read break?</div>
+            <div style="font-size:13px;color:var(--ink4);margin-bottom:16px">Not a sell signal. Know when the reasoning behind your read stops holding.</div>
+            <div class="exit-card" style="margin-bottom:11px">
+              <div class="eyebrow" style="margin-bottom:9px">Your read would break if...</div>
+              <div class="ex-item"><div class="ex-dot" style="background:var(--risk)"></div><div><div class="ex-q">D/E rises above 2× again</div><div class="ex-a">If debt climbs back up after improving, the core risk signal reverses. Clearest trigger for this company.</div></div></div>
+              <div class="ex-item"><div class="ex-dot" style="background:var(--risk)"></div><div><div class="ex-q">RBI hikes rates twice consecutively</div><div class="ex-a">Two consecutive hikes significantly increase Tata's interest burden. Financial risk moves back to High.</div></div></div>
+              <div class="ex-item"><div class="ex-dot" style="background:var(--amber)"></div><div><div class="ex-q">EBITDA margin falls below 9%</div><div class="ex-a">If operational profitability reverses, the core business signal weakens. A review trigger, not immediate exit.</div></div></div>
+              <div class="ex-item"><div class="ex-dot" style="background:var(--amber)"></div><div><div class="ex-q">JLR disappoints 2 consecutive quarters</div><div class="ex-a">JLR drives a significant share of earnings. Sustained weakness changes the growth story materially.</div></div></div>
+            </div>
+            <div style="background:var(--sagedim);border:1px solid var(--sagebd);border-radius:var(--r2);padding:12px 14px"><div class="eyebrow ey-s" style="margin-bottom:3px">Current status</div><div style="font-size:13px;color:var(--ink2);line-height:1.6">None triggered. Your read is intact. Continue monitoring quarterly results.</div></div>
+            <div style="display:flex;gap:7px;margin-top:10px"><button class="btn b-ghost b-sm" style="flex:1" onclick="stockTab('overview')">← Overview</button><button class="btn b-sage b-sm" style="flex:1" onclick="openModal()">Practice Investment</button></div>
+          </div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="stab-panel" id="sp-thinking">
+      <div class="sec-sm"><div class="wrap">
+        <div class="display" style="font-size:20px;color:var(--ink);margin-bottom:6px">What do you believe about this company?</div>
+        <div style="font-size:13.5px;color:var(--ink3);margin-bottom:20px">One tap. We respond to your specific read — not just show generic signals.</div>
+        <div style="background:var(--sagedim);border:1px solid var(--sagebd);border-radius:var(--r);padding:18px 20px;margin-bottom:18px">
+          <div class="eyebrow ey-s" style="margin-bottom:8px">Your active practice investment — Tata Motors</div>
+          <div style="font-family:'Fraunces',serif;font-size:15px;font-style:italic;color:var(--ink);line-height:1.52;margin-bottom:12px">"This looks promising — I want to watch it."</div>
+          <div class="eyebrow" style="margin-bottom:5px">Is your read still holding?</div>
+          <div style="height:3px;background:var(--s3);border-radius:2px;overflow:hidden;margin-bottom:7px"><div style="height:100%;width:82%;background:linear-gradient(90deg,var(--sage3),var(--sage))"></div></div>
+          <div style="font-size:12.5px;color:var(--ink2);line-height:1.55;margin-bottom:12px">🟢 <strong>Still holding.</strong> Quarterly results confirmed the operational improvement. Nothing new contradicts your read.</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div style="background:var(--s1);border-radius:var(--r3);padding:9px 11px"><div class="eyebrow" style="margin-bottom:3px">What changed</div><div style="font-size:12px;color:var(--ink2);line-height:1.5">JLR EV news added tailwind. Not in your original read but supports it.</div></div>
+            <div style="background:var(--s1);border-radius:var(--r3);padding:9px 11px"><div class="eyebrow" style="margin-bottom:3px">Signal changes</div><div style="font-size:12px;color:var(--ink2);line-height:1.5">Operational: Still Strong ↑. Debt: Unchanged — Medium. No triggers hit.</div></div>
+          </div>
+        </div>
+        <div style="background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px">
+          <div class="eyebrow ey-s" style="margin-bottom:4px">Update your take</div>
+          <div style="font-size:13.5px;color:var(--ink);font-weight:500;margin-bottom:12px">Has anything changed your feeling about this company?</div>
+          <div class="tap-card" id="ut1" onclick="updateTap(0)" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:16px">🟢</span><span style="font-family:'Fraunces',serif;font-size:14.5px;font-weight:300">Still promising — my read is the same.</span></div></div>
+          <div class="tap-card" id="ut2" onclick="updateTap(1)" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:16px">🟡</span><span style="font-family:'Fraunces',serif;font-size:14.5px;font-weight:300">Something shifted — I'm less sure now.</span></div></div>
+          <div class="tap-card" id="ut3" onclick="updateTap(2)"><div style="display:flex;align-items:center;gap:10px"><span style="font-size:16px">🔴</span><span style="font-family:'Fraunces',serif;font-size:14.5px;font-weight:300">My read has changed — I want to review.</span></div></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══ MACRO EVENTS ══ -->
+<div class="view" id="view-macro">
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div style="margin-bottom:20px">
+      <div class="display" style="font-size:30px;color:var(--ink);margin-bottom:5px">Market Events</div>
+      <div style="font-size:13.5px;color:var(--ink4)">What happened. Both sides of it. How it connects to what you're watching.</div>
+    </div>
+    <div class="fbar">
+      <button class="fb on">All Events</button>
+      <button class="fb">Affects My Watchlist</button>
+      <button class="fb">High Impact</button>
+      <button class="fb">India</button>
+      <button class="fb">Global</button>
+    </div>
+    <div class="me" onclick="toggleMe(this)">
+      <div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px"><span class="tag ts">Low Impact</span><span class="tag tn">India · Central Bank</span></div>
+      <div class="me-title">RBI holds interest rates steady — sixth consecutive pause</div>
+      <div class="me-body">India's central bank kept borrowing costs unchanged. Widely expected. Positive stability for equity investors — no new pressure from the central bank side.</div>
+      <div class="me-foot"><span class="me-sec">Posted Mar 7 · </span><span style="font-size:11px;color:var(--sage)">✦ Affects Tata Motors (your watchlist)</span></div>
+      <div class="me-expand">
+        <div class="dual" style="margin-bottom:12px">
+          <div class="dual-s"><div class="dl-l" style="color:var(--sage)">What this supports</div><div class="dl-t">Stable rates are positive for debt-carrying companies. Banks see margin stability. A broadly positive backdrop for Indian equities.</div></div>
+          <div class="dual-a"><div class="dl-l" style="color:var(--amber)">What this challenges</div><div class="dl-t">A prolonged pause may signal the RBI is cautious about growth. If the economy is slowing, earnings growth expectations may need revising down.</div></div>
+        </div>
+        <div class="me-connect" style="display:block">For Tata Motors specifically — stable rates directly reduce pressure on their elevated debt. Each hold gives the company one more quarter to reduce D/E without rising repayment costs. This is a quiet tailwind for your read.</div>
+      </div>
+    </div>
+    <div class="me" onclick="toggleMe(this)">
+      <div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px"><span class="tag ts">Positive Signal</span><span class="tag tn">India · Budget</span></div>
+      <div class="me-title">Government increases infrastructure spending by 15% in Union Budget</div>
+      <div class="me-body">Significantly higher investment committed to roads, railways and urban infrastructure — creating real, funded demand for construction materials and project companies over multiple years.</div>
+      <div class="me-foot"><span class="me-sec">Posted Mar 4 · </span><span style="font-size:11px;color:var(--teal)">4 companies in your watchlist affected</span></div>
+      <div class="me-expand">
+        <div class="dual" style="margin-bottom:12px">
+          <div class="dual-s"><div class="dl-l" style="color:var(--sage)">What this supports</div><div class="dl-t">Infrastructure cycles last 3–5 years when funded. Cement, steel, project companies see sustained demand. Government commitment provides visibility private spending doesn't.</div></div>
+          <div class="dual-a"><div class="dl-l" style="color:var(--amber)">What this challenges</div><div class="dl-t">Announced spending doesn't always become deployed spending on time. Execution risk is real. Much of this may already be in current prices.</div></div>
+        </div>
+        <div class="me-connect" style="display:block">For your watchlist — Tata Motors (commercial vehicles), HDFC Bank (infrastructure lending) and Asian Paints (construction demand) are all directly connected to this. The mechanism is different for each — worth reading each company in context of this.</div>
+      </div>
+    </div>
+    <div class="me" onclick="toggleMe(this)">
+      <div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px"><span class="tag ta">Watch Closely</span><span class="tag tn">Global · Commodities</span></div>
+      <div class="me-title">Crude oil spikes 8% — supply tension in the Middle East</div>
+      <div class="me-body">A sudden oil price rise driven by geopolitical disruption. Affects India directly as a significant net oil importer — input costs across many sectors rise when crude moves this sharply.</div>
+      <div class="me-foot"><span class="me-sec">Posted Mar 2 · </span><span style="font-size:11px;color:var(--amber)">Affects IndiGo heavily — not in your watchlist</span></div>
+      <div class="me-expand">
+        <div class="dual" style="margin-bottom:12px">
+          <div class="dual-s"><div class="dl-l" style="color:var(--sage)">What this supports</div><div class="dl-t">Domestic energy companies benefit from higher oil prices. Oil & gas exploration businesses see improved margins.</div></div>
+          <div class="dual-a"><div class="dl-l" style="color:var(--amber)">What this challenges</div><div class="dl-t">Aviation, paint, consumer goods, logistics — anything with fuel or petrochemical input costs rises. Margins compress fast when crude spikes.</div></div>
+        </div>
+        <div class="me-connect" style="display:block">For your current watchlist — Tata Motors sees modest indirect impact through raw material costs. More significantly for a company you're not watching: IndiGo. If aviation is interesting to you, this event is a live example of why fuel price risk matters for airlines.</div>
+      </div>
+    </div>
+    <div class="me" onclick="toggleMe(this)">
+      <div style="display:flex;gap:9px;align-items:flex-start;margin-bottom:7px"><span class="tag tt">Context</span><span class="tag tn">US Markets</span></div>
+      <div class="me-title">US Fed signals no rate cuts until second half of 2026</div>
+      <div class="me-body">Federal Reserve held rates steady and signalled cuts are unlikely before Q3 2026. Affects global capital flows — money stays in US dollar assets longer, creating some pressure on emerging market currencies.</div>
+      <div class="me-foot"><span class="me-sec">Posted Feb 28 · </span><span style="font-size:11px;color:var(--ink4)">Indirect effect on Indian markets</span></div>
+      <div class="me-expand">
+        <div class="dual" style="margin-bottom:12px">
+          <div class="dual-s"><div class="dl-l" style="color:var(--sage)">What this supports</div><div class="dl-t">RBI has more flexibility if US rates stay high. Capital flows into India are more selective — actually benefits quality businesses over speculative ones.</div></div>
+          <div class="dual-a"><div class="dl-l" style="color:var(--amber)">What this challenges</div><div class="dl-t">Rupee faces mild downward pressure. Foreign institutional investors hold back on emerging markets until Fed pivots. Short-term sentiment can weaken.</div></div>
+        </div>
+        <div class="me-connect" style="display:block">For your watchlist — HDFC Bank and large-cap companies see mild pressure from foreign institutional selling when the dollar strengthens. This is background noise for a long-term investor, but helpful to know when you see your watchlist companies dip briefly without a fundamental reason.</div>
+      </div>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- ══ PRACTICE INVESTMENTS ══ -->
+<div class="view" id="view-investments">
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <div><div class="display" style="font-size:30px;color:var(--ink);margin-bottom:5px">Practice Investments</div><div style="font-size:13.5px;color:var(--ink4)">Your read on record. Tracked in real time. Reviewed when it closes.</div></div>
+      <button class="btn b-sage" onclick="openModal()">+ New Practice Investment</button>
+    </div>
+    <div class="eyebrow" style="margin-bottom:11px">Active</div>
+    <div class="pi-card" style="margin-bottom:14px">
+      <div style="padding:18px 20px;border-bottom:1px solid var(--bd)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px">
+          <div><div style="display:flex;align-items:center;gap:9px;margin-bottom:2px"><div style="font-size:20px">🚗</div><div class="pi-name">Tata Motors</div></div><div class="pi-sub">Started Jan 8 · ₹5,000 practice · 12 months</div></div>
+          <div style="text-align:right"><div style="font-family:'Fraunces',serif;font-size:20px;font-weight:300;color:var(--sage)">+2.1%</div><div style="font-size:11px;color:var(--ink4)">12 days tracked</div></div>
+        </div>
+        <div class="pi-read">"This looks promising — I want to watch it. Strong operational signals, manageable debt, patient investor mindset."</div>
+      </div>
+      <div style="padding:14px 20px">
+        <div class="pi-lh">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div class="pi-lh-l" style="color:var(--sage)">Read Health — Holding</div><div style="font-size:12px;font-weight:700;color:var(--sage)">82%</div></div>
+          <div class="pi-lh-bar"><div class="pi-lh-fill" style="width:82%;background:linear-gradient(90deg,var(--sage3),var(--sage))"></div></div>
+          <div class="pi-changes">
+            <div class="pi-ch"><span style="color:var(--sage)">↑</span><span>Quarterly results confirmed — operational improvement held</span></div>
+            <div class="pi-ch"><span style="color:var(--sage)">↑</span><span>RBI rate hold reduces near-term debt pressure</span></div>
+            <div class="pi-ch"><span style="color:var(--amber)">→</span><span>D/E unchanged — still at Medium risk level. Monitor next quarter.</span></div>
+          </div>
+        </div>
+        <button class="btn b-ghost b-sm" onclick="go('stock')">Full Read →</button>
+      </div>
+    </div>
+    <div class="eyebrow" style="margin-bottom:11px">Completed</div>
+    <div class="pi-card" style="opacity:.8">
+      <div style="padding:16px 20px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px">
+          <div><div style="display:flex;align-items:center;gap:9px;margin-bottom:2px"><div style="font-size:20px">🍕</div><div class="pi-name">Zomato</div></div><div class="pi-sub">Nov–Jan · ₹3,000 practice · 3 months</div></div>
+          <div style="text-align:right"><div style="font-family:'Fraunces',serif;font-size:20px;font-weight:300;color:var(--sage)">+7.3%</div><div class="tag ts" style="margin-top:2px">Read held</div></div>
+        </div>
+        <div class="eyebrow" style="margin-bottom:9px">What your read got right</div>
+        <div class="g2">
+          <div class="oc oc-h"><div class="oc-l" style="color:var(--sage)">🟢 Your read got this right</div><div class="oc-ttl">Operational profitability improving</div><div class="oc-t">You identified margin improvement early. The company delivered — and your read predicted the mechanism correctly.</div></div>
+          <div class="oc oc-g"><div class="oc-l" style="color:var(--amber)">🟡 Gap in your read</div><div class="oc-ttl">Speed of improvement</div><div class="oc-t">You got the direction right. You underestimated how fast Zomato moved from loss-making to profitable. Speed matters.</div></div>
+        </div>
+        <div class="oc oc-e" style="margin-top:8px"><div class="oc-l" style="color:var(--gold)">✦ One thing to build</div><div class="oc-ttl">Operating leverage moves faster than expected in platform businesses</div><div class="oc-t">Digital platforms don't add costs linearly as they grow. Revenue growth accelerates profit growth faster than in traditional businesses. This is now part of your judgment profile.</div></div>
+      </div>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- ══ MY CLARITY ══ -->
+<div class="view" id="view-profile">
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:13px;margin-bottom:22px">
+      <div><div class="display" style="font-size:30px;color:var(--ink);margin-bottom:5px">My Clarity</div><div style="font-size:13.5px;color:var(--ink4)" id="profile-name-display">Your judgment profile. Builds with every company you read.</div></div>
+    </div>
+    <div style="background:linear-gradient(145deg,#0D1E3A,#080C14);border:1px solid var(--sagebd);border-radius:var(--r);padding:20px 22px;margin-bottom:18px">
+      <div class="eyebrow ey-s" style="margin-bottom:3px">Your Clarity Score</div>
+      <div style="font-family:'Fraunces',serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.55;margin-bottom:7px" id="cs-sentence">You understand how business performance signals map to investment decisions — your gap is translating that understanding into confident action under uncertainty.</div>
+    </div>
+    <div class="g32">
+      <div>
+        <div style="margin-bottom:16px">
+          <div class="eyebrow" style="margin-bottom:10px">Your Strengths</div>
+          <div class="jp-str"><div class="jp-ico">🧠</div><div class="jp-ttl">Business signal interpretation</div><div class="jp-body">You identify operational health signals quickly and accurately. 4 reads confirmed as correct fundamentally.</div><div class="jp-score"><div class="jp-sbar"><div class="jp-sfill" style="width:82%"></div></div><div class="jp-slbl" style="color:var(--sage)">82%</div></div></div>
+          <div class="jp-str"><div class="jp-ico">⏳</div><div class="jp-ttl">Patience — holding through volatility</div><div class="jp-body">You stayed in your Zomato read through a 6% temporary dip. Read held. Good signal on your temperament.</div><div class="jp-score"><div class="jp-sbar"><div class="jp-sfill" style="width:70%"></div></div><div class="jp-slbl" style="color:var(--sage)">70%</div></div></div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px">Areas to Build</div>
+          <div class="jp-gap"><div class="jp-ico">📊</div><div class="jp-ttl">Valuation reading</div><div class="jp-body">You consistently focus on operational signals — but valuation context affects entry timing significantly.</div><div class="jp-score"><div class="jp-sbar"><div class="jp-sfill" style="width:28%;background:linear-gradient(90deg,var(--amber),var(--amber2))"></div></div><div class="jp-slbl" style="color:var(--amber)">28%</div></div></div>
+          <div class="jp-gap"><div class="jp-ico">🌐</div><div class="jp-ttl">Macro awareness</div><div class="jp-body">You've read 2 macro events. Understanding how global signals connect to individual companies builds faster with more practice.</div><div class="jp-score"><div class="jp-sbar"><div class="jp-sfill" style="width:38%;background:linear-gradient(90deg,var(--amber),var(--amber2))"></div></div><div class="jp-slbl" style="color:var(--amber)">38%</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div style="margin-bottom:16px">
+          <div class="eyebrow" style="margin-bottom:11px">Overall progress</div>
+          <div style="display:flex;align-items:center;gap:14px;margin-bottom:13px">
+            <div class="jp-ring-wrap">
+              <svg class="jp-ring-svg" width="116" height="116" viewBox="0 0 116 116">
+                <circle cx="58" cy="58" r="50" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="8"/>
+                <circle cx="58" cy="58" r="50" fill="none" stroke="var(--sage)" stroke-width="8" stroke-dasharray="314.16" stroke-dashoffset="200" stroke-linecap="round"/>
+              </svg>
+              <div class="jp-center"><div class="jp-val">62</div><div class="jp-lbl">Clarity Score</div></div>
+            </div>
+            <div style="flex:1">
+              <div style="font-size:13px;color:var(--ink2);line-height:1.65">You're ahead of where most first-time investors start. The next milestone is getting to 75 — requires reading 3 more companies and completing one post-trade review.</div>
+            </div>
+          </div>
+          <div class="g2">
+            <div class="stat"><div class="stat-v">5</div><div class="stat-l">Companies Read</div></div>
+            <div class="stat"><div class="stat-v">2</div><div class="stat-l">Reads Confirmed</div></div>
+            <div class="stat"><div class="stat-v">7</div><div class="stat-l">Macro Events</div></div>
+            <div class="stat"><div class="stat-v">83%</div><div class="stat-l">Direction Accuracy</div></div>
+          </div>
+        </div>
+        <div>
+          <div class="eyebrow" style="margin-bottom:10px">Your Next Habit</div>
+          <div style="background:var(--s2);border:1px solid var(--bd);border-radius:var(--r2);padding:14px 16px"><div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:5px">Read Entry & Exit on one more company</div><div style="font-size:13px;color:var(--ink2);line-height:1.6;margin-bottom:11px">You've been strong on company health signals. The next layer is understanding entry timing — when does your read translate into action?</div><button class="btn b-sage b-sm b-full" onclick="go('stock');stockTab('entry')">Try it on Tata Motors →</button></div>
+        </div>
+      </div>
+    </div>
+    <div class="eyebrow" style="margin-bottom:11px;margin-top:6px">Your Clarity Timeline</div>
+    <div class="card cp">
+      <div class="ct-item"><div class="ct-dot ct-done">✓</div><div><div class="ct-date">Week 1 — Completed</div><div class="ct-text">Interpreting company health: Revenue, margins, debt, cash flow — in plain language.</div></div></div>
+      <div class="ct-item"><div class="ct-dot ct-done">✓</div><div><div class="ct-date">Week 2 — Completed</div><div class="ct-text">Connecting macro events to your watchlist — dual lens reading.</div></div></div>
+      <div class="ct-item"><div class="ct-dot ct-active">→</div><div><div class="ct-date">Week 3 — In Progress</div><div class="ct-text">Entry & Exit thinking: When does your read become an action? How do you know when the read breaks?</div></div></div>
+      <div class="ct-item"><div class="ct-dot ct-todo">4</div><div><div class="ct-date">Week 4 — Ahead</div><div class="ct-text">Building a multi-company view: How do individual reads connect into a portfolio story?</div></div></div>
+      <div class="ct-item"><div class="ct-dot ct-todo">5</div><div><div class="ct-date">Week 5 — Ahead</div><div class="ct-text">Post-trade review mastery: Making sense of what your read got right, and why.</div></div></div>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- MOBILE NAV -->
+<nav class="mob-nav" id="mob-nav" style="display:none">
+  <button class="mnb" onclick="go('home')"><div class="mnb-ico">⌂</div><div class="mnb-lbl">Home</div></button>
+  <button class="mnb" onclick="go('discover')"><div class="mnb-ico">◎</div><div class="mnb-lbl">Discover</div></button>
+  <button class="mnb" onclick="go('macro')"><div class="mnb-ico">◈</div><div class="mnb-lbl">Events</div></button>
+  <button class="mnb" onclick="go('investments')"><div class="mnb-ico">◻</div><div class="mnb-lbl">Practice</div></button>
+  <button class="mnb" onclick="go('profile')"><div class="mnb-ico">◉</div><div class="mnb-lbl">Clarity</div></button>
+</nav>
+
+
+<!-- ══ MACRO EVENTS ══ -->
+<div class="view" id="view-macro">
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+      <div><div class="display" style="font-size:30px;color:var(--ink);margin-bottom:4px">Market Events</div><div style="font-size:13.5px;color:var(--ink4)">Every event shown in both directions — what it supports and what it challenges.</div></div>
+    </div>
+    <div class="fbar">
+      <button class="fb on" onclick="filterMe(this,'all')">All events</button>
+      <button class="fb" onclick="filterMe(this,'rate')">Interest Rates</button>
+      <button class="fb" onclick="filterMe(this,'govt')">Government</button>
+      <button class="fb" onclick="filterMe(this,'global')">Global</button>
+      <button class="fb" onclick="filterMe(this,'sector')">Sector-specific</button>
+    </div>
+
+    <!-- Event 1 — expanded by default -->
+    <div class="card cp" style="margin-bottom:10px;cursor:pointer" onclick="toggleMe(this)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:11px;margin-bottom:8px">
+        <div class="tag ts">Neutral</div><div style="font-size:11px;color:var(--ink4)">Mar 7, 2026 · Interest Rates</div>
+      </div>
+      <div class="me-title">RBI holds interest rates steady — sixth consecutive pause</div>
+      <div class="me-body">India's central bank kept borrowing costs unchanged for the sixth time in a row. Widely expected by markets. Positive stability for equity investors — no new financial pressure from the central bank.</div>
+      <div class="me-foot"><span class="tag ts">Low Impact</span><span class="tag tn">Broad Market</span><div class="me-sec">Affects: Banks, Auto, Infrastructure</div></div>
+      <div class="me-expand open">
+        <div class="dual" style="margin-bottom:11px">
+          <div class="dual-s"><div class="dl-l" style="color:var(--sage)">What this supports</div><div class="dl-t">Stable rates relieve pressure on debt-heavy companies. Banks maintain margin stability. Consumer loan affordability holds — positive for auto, home, and retail sectors.</div></div>
+          <div class="dual-a"><div class="dl-l" style="color:var(--amber)">What this challenges</div><div class="dl-t">A prolonged pause signals RBI caution about growth. If they're holding because the economy is slowing, the overall earnings environment becomes less supportive.</div></div>
+        </div>
+        <div class="me-connect" style="font-size:12.5px;color:var(--teal2);line-height:1.6">For Tata Motors specifically — the sixth pause is quietly positive. Their elevated debt load means each rate-hold saves meaningful interest expense. This improved their financial risk picture slightly since you first read them.</div>
+        <div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn b-ghost b-sm" onclick="event.stopPropagation();go('stock')">Read Tata Motors →</button>
+          <button class="btn b-text b-sm" onclick="event.stopPropagation();go('stock')">Read HDFC Bank →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Event 2 -->
+    <div class="card cp" style="margin-bottom:10px;cursor:pointer" onclick="toggleMe(this)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:11px;margin-bottom:8px">
+        <div class="tag ts">Positive</div><div style="font-size:11px;color:var(--ink4)">Feb 28, 2026 · Government</div>
+      </div>
+      <div class="me-title">Infrastructure budget allocation increases 15% for FY27</div>
+      <div class="me-body">Government commits significantly higher investment to roads, railways and urban infrastructure — creating real funded demand for construction materials and project execution companies over multiple years.</div>
+      <div class="me-foot"><span class="tag ts">Strong Tailwind</span><span class="tag tn">Infrastructure</span><div class="me-sec">Affects: Steel, Cement, Transport, Banking</div></div>
+      <div class="me-expand">
+        <div class="dual" style="margin-bottom:11px">
+          <div class="dual-s"><div class="dl-l" style="color:var(--sage)">What this supports</div><div class="dl-t">Infrastructure cycles last 3–5 years once funded. Cement, steel and project companies see sustained demand. Government commitment gives visibility private spending doesn't.</div></div>
+          <div class="dual-a"><div class="dl-l" style="color:var(--amber)">What this challenges</div><div class="dl-t">Some of this may already be priced in. Announced spending doesn't always become deployed spending on time — execution risk is real and often underappreciated.</div></div>
+        </div>
+        <div class="me-connect" style="font-size:12.5px;color:var(--teal2);line-height:1.6">Your watchlist: Tata Motors benefits through commercial vehicles — trucks and buses are the backbone of infrastructure projects. Asian Paints benefits from construction activity driving paint demand.</div>
+      </div>
+    </div>
+
+    <!-- Event 3 -->
+    <div class="card cp" style="margin-bottom:10px;cursor:pointer" onclick="toggleMe(this)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:11px;margin-bottom:8px">
+        <div class="tag ta">Watch This</div><div style="font-size:11px;color:var(--ink4)">Feb 20, 2026 · Global</div>
+      </div>
+      <div class="me-title">Crude oil prices rise 12% over three weeks — demand signal or geopolitical?</div>
+      <div class="me-body">Brent crude rose sharply following supply disruption signals. Analysts are split between reading this as genuine demand strength or a temporary geopolitical risk premium that will reverse.</div>
+      <div class="me-foot"><span class="tag ta">Unresolved</span><span class="tag tn">Global</span><div class="me-sec">Affects: Aviation, Auto, Paints, FMCG</div></div>
+      <div class="me-expand">
+        <div class="dual" style="margin-bottom:11px">
+          <div class="dual-s"><div class="dl-l" style="color:var(--sage)">What this supports</div><div class="dl-t">If it's genuine demand — a growing global economy is positive for exports and industrial companies. Some oil-linked businesses benefit directly from higher prices.</div></div>
+          <div class="dual-a"><div class="dl-l" style="color:var(--amber)">What this challenges</div><div class="dl-t">For importers like India, higher oil raises input costs everywhere — paints, auto manufacturing, aviation fuel, consumer goods. Margin pressure hits widely.</div></div>
+        </div>
+        <div class="me-connect" style="font-size:12.5px;color:var(--teal2);line-height:1.6">Asian Paints on your watchlist is the most directly affected — raw material costs (derivatives of crude) affect margins. IndiGo if you add it: aviation fuel is their largest cost.</div>
+      </div>
+    </div>
+
+    <!-- Event 4 -->
+    <div class="card cp" style="margin-bottom:10px;cursor:pointer" onclick="toggleMe(this)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:11px;margin-bottom:8px">
+        <div class="tag ts">Positive</div><div style="font-size:11px;color:var(--ink4)">Feb 12, 2026 · Sector-specific</div>
+      </div>
+      <div class="me-title">India's UPI transaction volume crosses ₹22 trillion — digital payments sustaining momentum</div>
+      <div class="me-body">Monthly UPI transactions hit record volumes. Indicates strong digital commerce activity, which benefits payment infrastructure companies and banks with strong fintech positioning.</div>
+      <div class="me-foot"><span class="tag ts">Sector Tailwind</span><span class="tag tn">Banking & Fintech</span><div class="me-sec">Affects: Banks, Payment networks, e-commerce</div></div>
+      <div class="me-expand">
+        <div class="dual" style="margin-bottom:11px">
+          <div class="dual-s"><div class="dl-l" style="color:var(--sage)">What this supports</div><div class="dl-t">Sustained digital transaction volume supports fee income for banks, reduces cash handling costs, and reflects healthy consumer spending activity.</div></div>
+          <div class="dual-a"><div class="dl-l" style="color:var(--amber)">What this challenges</div><div class="dl-t">UPI transaction economics are thin margin. High volume doesn't automatically translate to high profitability — especially for newer fintech entrants competing on price.</div></div>
+        </div>
+        <div class="me-connect" style="font-size:12.5px;color:var(--teal2);line-height:1.6">HDFC Bank benefits broadly — they're embedded in UPI infrastructure. Zomato's transaction volume is part of this trend, and healthy digital commerce spending supports their platform activity.</div>
+      </div>
+    </div>
+
+    <!-- Event 5 -->
+    <div class="card cp" style="margin-bottom:10px;cursor:pointer" onclick="toggleMe(this)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:11px;margin-bottom:8px">
+        <div class="tag tr">Caution</div><div style="font-size:11px;color:var(--ink4)">Feb 5, 2026 · Global</div>
+      </div>
+      <div class="me-title">US Federal Reserve signals rates staying higher for longer</div>
+      <div class="me-body">Fed Chairman's comments dashed hopes of early rate cuts in the US. Strengthens USD, tightens global liquidity, and affects emerging market capital flows — India included.</div>
+      <div class="me-foot"><span class="tag ta">Indirect Impact</span><span class="tag tn">Global Macro</span><div class="me-sec">Affects: FIIs, IT, Pharma exports</div></div>
+      <div class="me-expand">
+        <div class="dual" style="margin-bottom:11px">
+          <div class="dual-s"><div class="dl-l" style="color:var(--sage)">What this supports</div><div class="dl-t">Indian IT and pharma exporters earn in USD — a stronger dollar actually improves their rupee-denominated revenue when brought home.</div></div>
+          <div class="dual-a"><div class="dl-l" style="color:var(--amber)">What this challenges</div><div class="dl-t">Higher US rates pull global capital away from emerging markets. Foreign institutional investors may reduce India exposure — broad selling pressure on equities.</div></div>
+        </div>
+        <div class="me-connect" style="font-size:12.5px;color:var(--teal2);line-height:1.6">Infosys and IT names benefit from USD strength. For auto and domestic companies like Tata Motors or Zomato, the indirect impact is more about overall market sentiment and FII flows than direct business impact.</div>
+      </div>
+    </div>
+
+  </div></div></div>
+</div>
+
+<!-- ══ PRACTICE INVESTMENTS ══ -->
+<div class="view" id="view-investments">
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div style="margin-bottom:22px"><div class="display" style="font-size:30px;color:var(--ink);margin-bottom:4px">Practice Investments</div><div style="font-size:13.5px;color:var(--ink4)">No real money. Just your reasoning on record — tracked against what actually happens.</div></div>
+    <div class="g4" style="margin-bottom:22px">
+      <div class="stat"><div class="stat-v">1</div><div class="stat-l">Active</div></div>
+      <div class="stat"><div class="stat-v">0</div><div class="stat-l">Closed</div></div>
+      <div class="stat"><div class="stat-v">₹5K</div><div class="stat-l">Practice Amount</div></div>
+      <div class="stat"><div class="stat-v">+2.1%</div><div class="stat-l">Notional</div></div>
+    </div>
+
+    <!-- Active investment -->
+    <div class="eyebrow" style="margin-bottom:11px">Active</div>
+    <div class="pi-card" style="margin-bottom:14px">
+      <div style="padding:16px 18px;border-bottom:1px solid var(--bd)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:11px;flex-wrap:wrap">
+          <div><div style="display:flex;align-items:center;gap:9px;margin-bottom:3px"><div style="font-size:19px">🚗</div><div class="pi-name">Tata Motors</div></div><div class="pi-sub">Started Jan 8, 2026 · ₹5,000 practice · 12 months</div></div>
+          <div style="text-align:right"><div style="font-family:'Fraunces',serif;font-size:22px;color:var(--sage)">+2.1%</div><div style="font-size:11px;color:var(--ink4)">Notional · 60 days in</div></div>
+        </div>
+      </div>
+      <div style="padding:14px 18px">
+        <div class="pi-read">"This looks promising — I want to watch it. Strong business performance, elevated debt worth monitoring."</div>
+        <div class="pi-lh">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+            <div class="pi-lh-l" style="color:var(--sage)">Read Health: Strong</div>
+            <div style="font-size:11px;color:var(--ink4)">82% signals matching</div>
+          </div>
+          <div class="pi-lh-bar"><div class="pi-lh-fill" style="width:82%;background:linear-gradient(90deg,var(--sage3),var(--sage))"></div></div>
+          <div class="pi-changes">
+            <div class="pi-ch"><span style="color:var(--sage)">✓</span> Operational signal confirmed — EBITDA margin improved as expected.</div>
+            <div class="pi-ch"><span style="color:var(--sage)">✓</span> RBI rate-hold continues — debt pressure has not worsened.</div>
+            <div class="pi-ch"><span style="color:var(--amber)">⚠</span> D/E still elevated — the risk signal remains. Monitoring.</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:11px"><button class="btn b-ghost b-sm" onclick="go('stock')">View company →</button><button class="btn b-text b-sm" onclick="stockTab('thinking');go('stock')">Update thinking</button></div>
+      </div>
+    </div>
+
+    <!-- Placeholder for completed -->
+    <div class="eyebrow" style="margin-bottom:11px">Closed</div>
+    <div class="card cp" style="text-align:center;padding:32px;border-style:dashed;border-color:var(--bd3)">
+      <div style="font-size:22px;margin-bottom:8px">◎</div>
+      <div style="font-family:'Fraunces',serif;font-size:17px;color:var(--ink);margin-bottom:5px">Your first completed investment will show here</div>
+      <div style="font-size:13px;color:var(--ink4);max-width:280px;margin:0 auto;line-height:1.6">After 3 months, we'll close your active practice investment and show you exactly what your read got right, what it missed, and one habit to build.</div>
+    </div>
+  </div></div></div>
+</div>
+
+
+<script>
+// ═══════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════
+const state = {
+  name: '', invest: '', why: '', risk: '', amt: '', company: '', companyEmoji: '',
+  tapChoice: -1, cmText: '', cmDone: false, firstRunDone: false, path: '',
+  sig1:'', sig2:'', sig3:'', macroConnect:'', onbSummary: '', step4cm: ''
+};
+
+// ═══════════════════════════════════════
+// VIEW ROUTER
+// ═══════════════════════════════════════
+function go(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  const v = document.getElementById('view-'+id);
+  if (v) { v.classList.add('on'); window.scrollTo(0,0); }
+
+  const appViews = ['home','discover','stock','macro','investments','profile'];
+  const isApp = appViews.includes(id);
+  document.getElementById('main-nav').style.display = isApp ? 'flex' : 'none';
+  document.getElementById('onb-nav').style.display = (!isApp && !id.startsWith('step') && id !== 'path-choice' && id !== 'onb-sum' && !id.startsWith('onb')) ? 'flex' : 'none';
+  document.getElementById('ask-btn').style.display = isApp ? 'flex' : 'none';
+  const mn = document.getElementById('mob-nav');
+  if (mn) mn.style.display = isApp ? 'flex' : 'none';
+
+  // Nav active states
+  document.querySelectorAll('.nl').forEach(l => l.classList.remove('on'));
+  const nl = {home:'Home',discover:'Discover',macro:'Market Events',investments:'Practice',profile:'My Clarity'};
+  if (nl[id]) { const ls = document.querySelectorAll('.nl'); ls.forEach(l => { if(l.textContent.trim()===nl[id]) l.classList.add('on'); }); }
+}
+
+// ═══════════════════════════════════════
+// ONBOARDING
+// ═══════════════════════════════════════
+function saveName() {
+  const n = document.getElementById('user-name').value.trim();
+  if (!n) { document.getElementById('user-name').focus(); return; }
+  state.name = n; go('onb2');
+}
+
+function pick(el, next, key) {
+  state[key.split('_')[0]] = key;
+  go(next);
+}
+
+function pickCompany(el, name, emoji, next) {
+  state.company = name; state.companyEmoji = emoji;
+  go(next);
+  generateOnbSummary();
+}
+
+function generateOnbSummary() {
+  const el = document.getElementById('sum-ai-text');
+  const cta = document.getElementById('sum-cta');
+  const bullets = document.getElementById('sum-bullets');
+  const headline = document.getElementById('sum-headline');
+  if (headline) headline.textContent = state.name ? `${state.name}, here's your starting point.` : "Here's your starting point.";
+
+  const invMap = { invest_never: "you've never invested before", invest_tried: "you've tried investing once or twice", invest_regular: "you invest sometimes" };
+  const whyMap = { why_grow: "grow your savings", why_understand: "understand what everyone's talking about", why_wealth: "build long-term wealth", why_curious: "you're just curious" };
+  const riskMap = { risk_low: "you'd exit if things dropped", risk_med: "you'd feel anxious but wait", risk_high: "you'd stay calm thinking long-term", risk_unsure: "you're not sure how you'd react" };
+  const amtMap = { amt_small: "under ₹5,000", amt_mid: "₹5,000 to ₹25,000", amt_large: "more than ₹25,000", amt_unsure: "you're not sure yet" };
+
+  const prompt = `You are Clarity First — an investing companion for first-time Indian investors aged 17-22. Your voice is: smart, warm, honest, never jargon-heavy. Short sentences. Occasional light informality. You've just completed onboarding with a new user.
+
+User profile:
+- Name: ${state.name || "the user"}
+- Investment experience: ${invMap[state.invest] || "first time"}
+- Main reason to invest: ${whyMap[state.why] || "general curiosity"}
+- Risk comfort: ${riskMap[state.risk] || "unknown"}
+- Starting amount: ${amtMap[state.amt] || "unknown"}
+- First company they picked: ${state.company} ${state.companyEmoji}
+
+Write a personalised onboarding summary. Exactly 3 sentences. Address them by first name. 
+Sentence 1: Acknowledge where they genuinely are — not condescending, just honest.
+Sentence 2: What Clarity First will do for them specifically given their profile.
+Sentence 3: One honest expectation — what this journey will feel like at the start.
+
+Then write 3 bullet points (each 1 sentence) for:
+- 🌱 Their starting knowledge position
+- 🧠 What they'll be able to do after 4 weeks
+- 🛡 One honest thing to be aware of given their risk comfort
+
+Format your response as JSON:
+{"summary": "...", "b1": "...", "b2": "...", "b3": "..."}
+Only JSON. No preamble. No markdown.`;
+
+  callAI(prompt).then(res => {
+    try {
+      const d = JSON.parse(res);
+      el.textContent = d.summary;
+      el.style.minHeight = 'auto';
+      document.getElementById('sum-b1').querySelector('div:last-child').textContent = d.b1;
+      document.getElementById('sum-b2').querySelector('div:last-child').textContent = d.b2;
+      document.getElementById('sum-b3').querySelector('div:last-child').textContent = d.b3;
+      bullets.style.display = 'flex';
+      cta.style.display = 'flex';
+    } catch(e) {
+      el.textContent = `${state.name ? state.name + ', ' : ''}you're starting from a genuinely good place — curious, honest about where you are, and not looking for shortcuts. Clarity First will help you interpret what you're actually seeing when you look at a company — in plain language, personalised to how you think. The first week might feel slower than expected. That's the point — we build understanding, not speed.`;
+      bullets.style.display = 'none';
+      cta.style.display = 'flex';
+    }
+  }).catch(() => {
+    el.textContent = `${state.name ? state.name + ', ' : ''}you're starting from a genuinely good place. Clarity First will help you interpret what you're seeing in plain language, tailored to how you think about risk and decisions. The first few reads may feel slow — that's by design.`;
+    cta.style.display = 'flex';
+  });
+}
+
+// ═══════════════════════════════════════
+// GUIDED PATHS
+// ═══════════════════════════════════════
+function goStep(step, path) {
+  state.path = path;
+  if (step === 'step1-company') { go('step1-company'); }
+  else if (step === 'step2-macro-a') { go('step2-macro-a'); loadMacroConnect(); }
+  else if (step === 'step3-take') { 
+    go('step3-take');
+    const el = document.getElementById('co-name-take');
+    if (el) el.textContent = state.company || 'this company';
+  }
+  else { go(step); }
+}
+
+function loadSignalConclusions(path) {
+  const suffix = path === 'b' ? '-b' : '-a';
+  const company = state.company || 'Tata Motors';
+  const profile = `Risk comfort: ${state.risk||'medium'}. Why investing: ${state.why||'general'}. Starting amount: ${state.amt||'unknown'}.`;
+
+  const signals = [
+    { id: `sig1-conclusion${suffix}`, signal: 'Revenue growing 18% year-on-year. EBITDA margin improved from 7.2% to 11.4%.', label: 'operational health' },
+    { id: `sig2-conclusion${suffix}`, signal: 'Debt-to-equity ratio at 1.82x — above sector average of 0.8x. Interest coverage ratio 3.2x.', label: 'financial risk' },
+    { id: `sig3-conclusion${suffix}`, signal: 'Strong operations, elevated debt, moderate confidence overall.', label: 'decision context' }
+  ];
+
+  signals.forEach(s => {
+    const el = document.getElementById(s.id);
+    if (!el) return;
+    const prompt = `You are Clarity First. Voice: smart 20-year-old who reads but doesn't follow finance. Short sentences. Honest. Occasionally informal ("here's the thing", "worth knowing"). Never jargon. Always honest, never salesy.
+
+Company: ${company}. Signal: ${s.signal}. User profile: ${profile}.
+
+Write ONE concluding sentence — plain verdict on what this ${s.label} signal means for this user's decision right now. Personalised to their profile. Max 30 words. Start with "For you right now —"
+
+Only the sentence. Nothing else.`;
+
+    callAI(prompt).then(text => {
+      el.textContent = text.trim();
+      const stored = text.trim();
+      if (s.label === 'operational health') state.sig1 = stored;
+      else if (s.label === 'financial risk') state.sig2 = stored;
+      else state.sig3 = stored;
+    }).catch(() => {
+      const fallbacks = ['For you right now — this shows the core business is genuinely working. A reliable signal to build your read on.','For you right now — this is the one number to watch. It\'s manageable today, but it\'s the risk in the story.','For you right now — moderate confidence is the honest read. Not a reason to rush in, not a reason to walk away.'];
+      const idx = s.label === 'operational health' ? 0 : s.label === 'financial risk' ? 1 : 2;
+      el.textContent = fallbacks[idx];
+    });
+  });
+}
+
+function loadMacroConnect() {
+  const el = document.getElementById('macro-connect-a');
+  if (!el) return;
+  const company = state.company || 'Tata Motors';
+  const event = 'RBI holding interest rates steady for the sixth consecutive time.';
+  const prompt = `You are Clarity First. Voice: honest, plain English, short sentences. One or two sentences connecting a macro event to a specific company — personal to the user.
+
+Company: ${company}. Macro event: ${event}. User risk comfort: ${state.risk||'medium'}.
+
+Write ONE connecting sentence explaining how this macro event specifically affects ${company} and what it means for this user's read. Start the sentence with "For ${company} specifically —". Max 35 words.
+
+Only the sentence.`;
+
+  callAI(prompt).then(text => {
+    el.textContent = text.trim();
+    state.macroConnect = text.trim();
+  }).catch(() => {
+    el.textContent = `For ${company} specifically — stable rates reduce pressure on their elevated debt. Each pause gives the company one more quarter to reduce D/E without rising repayment costs.`;
+  });
+}
+
+function pickCompanyB(name, emoji) {
+  state.company = name; state.companyEmoji = emoji;
+  const nm = document.getElementById('co-name-b');
+  if (nm) nm.textContent = name;
+  go('step2-company-b');
+  setTimeout(() => loadSignalConclusions('b'), 400);
+}
+
+// ═══════════════════════════════════════
+// THREE STATEMENT TAP
+// ═══════════════════════════════════════
+function selectTap(idx) {
+  state.tapChoice = idx;
+  const cards = [document.getElementById('tap1'), document.getElementById('tap2'), document.getElementById('tap3')];
+  cards.forEach((c,i) => {
+    if (!c) return;
+    c.classList.remove('selected','faded');
+    c.classList.add(i === idx ? 'selected' : 'faded');
+  });
+  setTimeout(() => openClarityMoment(), 600);
+}
+
+// ═══════════════════════════════════════
+// CLARITY MOMENT
+// ═══════════════════════════════════════
+function openClarityMoment() {
+  const overlay = document.getElementById('cm-overlay');
+  overlay.classList.add('open');
+  const nameEl = document.getElementById('cm-name');
+  const textEl = document.getElementById('cm-text');
+  const loadEl = document.getElementById('cm-loading');
+  const actEl = document.getElementById('cm-actions');
+  const nextBtn = document.getElementById('cm-next-btn');
+
+  if (nameEl) nameEl.textContent = state.name ? `${state.name},` : '';
+  if (textEl) textEl.style.display = 'none';
+  if (loadEl) loadEl.style.display = 'flex';
+  if (actEl) actEl.style.display = 'none';
+
+  const tapTexts = ['This looks promising — I want to watch it.','I\'m not sure yet — something feels uncertain.','This doesn\'t feel right for me right now.'];
+  const tapText = tapTexts[state.tapChoice] || tapTexts[1];
+  const company = state.company || 'Tata Motors';
+
+  const prompt = `You are Clarity First. Voice: honest, warm, like a knowledgeable friend. Fraunces serif feel — thoughtful, not clinical.
+
+Company: ${company}. Three signals: (1) ${state.sig1||'Strong operational performance'} (2) ${state.sig2||'Medium financial risk from elevated debt'} (3) ${state.sig3||'Moderate confidence overall'}.
+User read: "${tapText}". User name: ${state.name||'the user'}. Risk comfort: ${state.risk||'medium'}.
+
+Generate a Clarity Moment — 3 sentences. This is the most important moment in the product.
+
+Sentence 1: Use their name. What the signals mean together — synthesised honestly. NOT a summary of individual signals.
+Sentence 2: What this means for THEM specifically — surface the tension if their read vs signals are misaligned. Personal.  
+Sentence 3: One thing to watch or one honest action to take next. Specific, not generic.
+
+Plain language. Short sentences. No jargon. No financial terms without explanation. Never "the data suggests" — say things directly.
+
+Only the 3 sentences. No labels, no preamble.`;
+
+  callAI(prompt).then(text => {
+    state.cmText = text.trim();
+    state.step4cm = text.trim();
+    if (loadEl) loadEl.style.display = 'none';
+    if (textEl) { textEl.style.display = 'block'; textEl.textContent = text.trim(); }
+    if (actEl) actEl.style.display = 'flex';
+    if (nextBtn) {
+      if (state.tapChoice === 2) { nextBtn.textContent = 'Still practice this read →'; }
+      else { nextBtn.textContent = 'Start Practice Investment →'; }
+    }
+  }).catch(() => {
+    const fallback = state.name
+      ? `${state.name}, the picture here is genuinely mixed — the business is working well, but the debt means you need patience, not urgency. Your read sounds right: promising, not certain. The number to watch most closely over the next two quarters is the debt-to-equity ratio — if it falls, your read strengthens significantly.`
+      : `The picture here is genuinely mixed — the business is working well, but the debt means you need patience, not urgency. Your read sounds right: promising, not certain. The number to watch most closely over the next two quarters is the debt-to-equity ratio — if it falls, your read strengthens significantly.`;
+    state.cmText = fallback; state.step4cm = fallback;
+    if (loadEl) loadEl.style.display = 'none';
+    if (textEl) { textEl.style.display = 'block'; textEl.textContent = fallback; }
+    if (actEl) actEl.style.display = 'flex';
+  });
+}
+
+function closeCM() { document.getElementById('cm-overlay').classList.remove('open'); go('step4-practice'); showStep4CM(); }
+function cmNext() { document.getElementById('cm-overlay').classList.remove('open'); go('step4-practice'); showStep4CM(); }
+
+function showStep4CM() {
+  const c = document.getElementById('step4-cm-card');
+  const t = document.getElementById('step4-cm-text');
+  if (c && t && state.step4cm) { t.textContent = state.step4cm; c.style.display = 'block'; }
+}
+
+// ═══════════════════════════════════════
+// PRACTICE INVESTMENT
+// ═══════════════════════════════════════
+function openModal() {
+  const cm = document.getElementById('pi-cm-reminder');
+  if (cm) { if (state.cmText) { cm.textContent = '"' + state.cmText.slice(0,100) + '…"'; cm.style.display = 'block'; } else { cm.style.display = 'none'; } }
+  document.getElementById('pi-overlay').classList.add('open');
+}
+function closeModal() { document.getElementById('pi-overlay').classList.remove('open'); }
+function overlayBg(e) { if (e.target === e.currentTarget) closeModal(); }
+
+function confirmPI() {
+  const amt = document.getElementById('pi-amt').value;
+  const hor = document.getElementById('pi-hor').value;
+  if (!amt || !hor) { alert('Please fill in both fields.'); return; }
+  closeModal();
+}
+
+function confirmStep4() {
+  const amt = document.getElementById('step4-amt').value;
+  const hor = document.getElementById('step4-hor').value;
+  if (!amt || !hor) { alert('Please fill in both fields.'); return; }
+  go('step5-set');
+  const msg = document.getElementById('step5-name-msg');
+  if (msg) msg.textContent = state.name ? `${state.name}, your first read is live.` : 'Your first read is live.';
+}
+
+// ═══════════════════════════════════════
+// COMPLETE FIRST RUN
+// ═══════════════════════════════════════
+function completeFirstRun() {
+  state.firstRunDone = true;
+  // Re-entry screen
+  const rn = document.getElementById('reentry-name');
+  const rm = document.getElementById('reentry-msg');
+  const rs = document.getElementById('reentry-sub');
+  if (rn) rn.textContent = state.name ? `Welcome back, ${state.name}.` : 'Welcome back.';
+  if (rm) rm.textContent = 'Something changed that\'s worth knowing about.';
+  if (rs) rs.textContent = `Your ${state.company || 'Tata Motors'} read has been live. One macro event this week connects directly to it.`;
+  go('reentry');
+}
+
+function skipToHome() { state.firstRunDone = true; setupHome(); go('home'); }
+
+function setupHome() {
+  const g = document.getElementById('home-greeting');
+  const h = new Date().getHours();
+  const t = h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+  if (g) g.textContent = state.name ? `${t}, ${state.name}.` : `${t}.`;
+  const pd = document.getElementById('profile-name-display');
+  if (pd && state.name) pd.textContent = `${state.name}'s judgment profile. Builds with every company you read.`;
+  const cs = document.getElementById('cs-sentence');
+  if (cs && state.name) cs.textContent = `${state.name}, you understand how business performance signals map to investment decisions — your gap is translating that understanding into confident action under uncertainty.`;
+}
+
+// ═══════════════════════════════════════
+// STOCK PAGE TABS
+// ═══════════════════════════════════════
+function stockTab(tab) {
+  document.querySelectorAll('.stab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.stab-panel').forEach(p => p.classList.remove('on'));
+  const panels = {overview:'sp-overview',metrics:'sp-metrics',timeline:'sp-timeline',entry:'sp-entry',thinking:'sp-thinking'};
+  const tabs = document.querySelectorAll('.stab');
+  const names = ['Overview','Deep Metrics','Signal Timeline','Entry & Exit','Your Thinking'];
+  const idx = ['overview','metrics','timeline','entry','thinking'].indexOf(tab);
+  if (tabs[idx]) tabs[idx].classList.add('on');
+  const p = document.getElementById(panels[tab]);
+  if (p) p.classList.add('on');
+}
+
+// ═══════════════════════════════════════
+// METRIC BLOCKS TOGGLE
+// ═══════════════════════════════════════
+function toggleMb(el) {
+  const wasOpen = el.classList.contains('open');
+  document.querySelectorAll('.mb').forEach(m => m.classList.remove('open'));
+  if (!wasOpen) el.classList.add('open');
+}
+
+// ═══════════════════════════════════════
+// MACRO EVENT TOGGLE
+// ═══════════════════════════════════════
+function toggleMe(el) {
+  const exp = el.querySelector('.me-expand');
+  if (!exp) return;
+  const isOpen = exp.classList.contains('open');
+  document.querySelectorAll('.me-expand').forEach(e => e.classList.remove('open'));
+  if (!isOpen) exp.classList.add('open');
+}
+
+// ═══════════════════════════════════════
+// UPDATE TAP (Your Thinking tab)
+// ═══════════════════════════════════════
+function updateTap(idx) {
+  const cards = ['ut1','ut2','ut3'].map(id => document.getElementById(id));
+  cards.forEach((c,i) => { if (c) { c.classList.remove('selected','faded'); c.classList.add(i===idx?'selected':'faded'); }});
+}
+
+// ═══════════════════════════════════════
+// ASK BUTTON
+// ═══════════════════════════════════════
+function openAsk() { document.getElementById('ask-sheet').classList.add('open'); document.getElementById('ask-input').focus(); }
+function closeAsk() { document.getElementById('ask-sheet').classList.remove('open'); }
+
+function submitAsk() {
+  const q = document.getElementById('ask-input').value.trim();
+  if (!q) return;
+  const r = document.getElementById('ask-response');
+  r.style.display = 'block'; r.textContent = '…';
+
+  const prompt = `You are Clarity First's contextual tutor. Voice: warm, smart, plain English. Max 3 sentences. No jargon. Answer only what was asked.
+
+User question: "${q}"
+Context: They're looking at Tata Motors company page. Their profile: name ${state.name||'unknown'}, risk comfort ${state.risk||'medium'}, first-time investor.
+
+Answer their question in 2–3 short sentences. Plain language. No financial jargon without explanation. If the question isn't about investing, gently bring it back.`;
+
+  callAI(prompt).then(text => { r.textContent = text.trim(); }).catch(() => { r.textContent = 'That\'s a good question. Try rephrasing it slightly and I\'ll give you a better answer.'; });
+}
+
+// ═══════════════════════════════════════
+// FILTER BAR
+// ═══════════════════════════════════════
+document.querySelectorAll('.fbar .fb').forEach(b => { b.addEventListener('click', function(){ this.closest('.fbar').querySelectorAll('.fb').forEach(f => f.classList.remove('on')); this.classList.add('on'); }); });
+
+// ═══════════════════════════════════════
+// AI API CALL
+// ═══════════════════════════════════════
+async function callAI(prompt) {
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      model:'claude-sonnet-4-20250514',
+      max_tokens:1000,
+      system:'You are Clarity First — an investing clarity companion for first-time Indian investors. Be honest, plain-spoken, warm. Never use jargon without explaining it. Short sentences. Occasional light informality. Never salesy. Never alarming.',
+      messages:[{role:'user',content:prompt}]
+    })
+  });
+  const data = await resp.json();
+  return data.content.map(c => c.text||'').join('');
+}
+
+// ═══════════════════════════════════════
+// PATH A INIT WITH AI
+// ═══════════════════════════════════════
+const _goOrig = go;
+window.go = function(id) {
+  _goOrig(id);
+  if (id === 'step1-company') {
+    const nm = state.company || 'Tata Motors';
+    const el1 = document.getElementById('co-name-a'); if (el1) el1.textContent = nm;
+    const el2 = document.getElementById('co-name-inline-a'); if (el2) el2.textContent = nm;
+    setTimeout(() => loadSignalConclusions('a'), 300);
+  }
+  if (id === 'step2-macro-a') {
+    const el = document.getElementById('co-name-macro-a'); if (el) el.textContent = state.company||'Tata Motors';
+  }
+  if (id === 'home') { setupHome(); }
+};
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  // Enter key for name
+  const ni = document.getElementById('user-name');
+  if (ni) ni.addEventListener('keydown', e => { if (e.key==='Enter') saveName(); });
+  // Enter key for ask
+  const ai = document.getElementById('ask-input');
+  if (ai) ai.addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey) { e.preventDefault(); submitAsk(); }});
+});
+</script>
+</body>
+</html>
+
+<!-- ══ MY CLARITY ══ -->
+<div class="view" id="view-profile">
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div style="margin-bottom:22px"><div class="display" style="font-size:30px;color:var(--ink);margin-bottom:4px" id="profile-name-head">Your Clarity</div><div style="font-size:13.5px;color:var(--ink4)">How your thinking has grown — and where to go next.</div></div>
+    <div class="g32" style="margin-bottom:22px">
+      <div class="card cp">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px">
+          <div class="jp-ring-wrap">
+            <svg class="jp-ring-svg" width="116" height="116" viewBox="0 0 116 116">
+              <circle cx="58" cy="58" r="48" fill="none" stroke="var(--s3)" stroke-width="6"/>
+              <circle cx="58" cy="58" r="48" fill="none" stroke="var(--sage)" stroke-width="6" stroke-dasharray="301.6" stroke-dashoffset="196" stroke-linecap="round"/>
+            </svg>
+            <div class="jp-center"><div class="jp-val">35</div><div class="jp-lbl">Score</div></div>
+          </div>
+          <div>
+            <div class="eyebrow ey-s" style="margin-bottom:3px">Your Clarity Score</div>
+            <div style="font-family:'Fraunces',serif;font-size:15px;font-style:italic;color:var(--ink);line-height:1.48;margin-bottom:7px" id="clarity-score-sentence">You're reading company signals clearly. The gap now is between reading and deciding — that's exactly what the next phase builds.</div>
+            <div style="display:flex;gap:7px;flex-wrap:wrap">
+              <span class="tag ts">2 companies read</span>
+              <span class="tag ts">1 active investment</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px">
+          <div style="background:var(--s1);border-radius:var(--r3);padding:11px 12px"><div style="font-size:10px;color:var(--ink4);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:3px">Knowledge</div><div style="font-size:11px;color:var(--ink4);margin-bottom:6px">Starting from zero</div><div class="prog"><div class="prog-f" style="width:30%"></div></div></div>
+          <div style="background:var(--s1);border-radius:var(--r3);padding:11px 12px"><div style="font-size:10px;color:var(--ink4);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:3px">Risk Comfort</div><div style="font-size:11px;color:var(--ink4);margin-bottom:6px">Moderate</div><div class="prog"><div class="prog-f" style="width:50%"></div></div></div>
+          <div style="background:var(--s1);border-radius:var(--r3);padding:11px 12px"><div style="font-size:10px;color:var(--ink4);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:3px">Macro Awareness</div><div style="font-size:11px;color:var(--ink4);margin-bottom:6px">Building</div><div class="prog"><div class="prog-f" style="width:45%"></div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="card cp" style="margin-bottom:10px;background:var(--sagedim);border-color:var(--sagebd)">
+          <div class="eyebrow ey-s" style="margin-bottom:5px">Next habit to build</div>
+          <div style="font-family:'Fraunces',serif;font-size:15px;color:var(--ink);margin-bottom:6px;line-height:1.4">Read the Entry & Exit tab before committing to a view.</div>
+          <div style="font-size:12.5px;color:var(--ink2);line-height:1.6">You've been strong on the signal read. The next step is knowing when your read would stop being valid — that's what Entry & Exit is for.</div>
+        </div>
+        <div class="card cp">
+          <div class="eyebrow" style="margin-bottom:7px">Judgment profile</div>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--ink3)">Patience</span><span style="font-weight:600;color:var(--sage)">High</span></div><div class="prog"><div class="prog-f" style="width:78%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--ink3)">Risk tolerance</span><span style="font-weight:600;color:var(--amber)">Medium</span></div><div style="height:3px;background:var(--s3);border-radius:2px;overflow:hidden"><div style="height:100%;width:52%;background:var(--amber)"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--ink3)">Fundamental depth</span><span style="font-weight:600;color:var(--sage)">Building fast</span></div><div class="prog"><div class="prog-f" style="width:35%"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span style="color:var(--ink3)">Macro awareness</span><span style="font-weight:600;color:var(--amber)">Early stage</span></div><div style="height:3px;background:var(--s3);border-radius:2px;overflow:hidden"><div style="height:100%;width:40%;background:var(--amber)"></div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="g2" style="margin-bottom:22px">
+      <div>
+        <div class="eyebrow ey-s" style="margin-bottom:11px">What you're strong at</div>
+        <div class="jp-str">
+          <div class="jp-ico">🏗</div>
+          <div class="jp-ttl">Reading business signals</div>
+          <div class="jp-body">You interpret revenue growth, margin, and operational health clearly. You're not guessing — you're reading the business.</div>
+          <div class="jp-score"><div class="jp-sbar"><div class="jp-sfill" style="width:78%"></div></div><div class="jp-slbl" style="color:var(--sage)">Strong</div></div>
+        </div>
+        <div class="jp-str">
+          <div class="jp-ico">⏳</div>
+          <div class="jp-ttl">Long-term thinking</div>
+          <div class="jp-body">You don't react to short-term noise. Your practice investment reflects a patient, fundamentals-first mindset.</div>
+          <div class="jp-score"><div class="jp-sbar"><div class="jp-sfill" style="width:82%"></div></div><div class="jp-slbl" style="color:var(--sage)">Strong</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow ey-g" style="margin-bottom:11px">Where to grow next</div>
+        <div class="jp-gap">
+          <div class="jp-ico">🌐</div>
+          <div class="jp-ttl">Macro-to-company connecting</div>
+          <div class="jp-body">You read events well individually — the growth is in spotting which events actually affect which companies before you look.</div>
+          <div class="jp-score"><div class="jp-sbar"><div class="jp-sfill" style="width:38%;background:var(--amber)"></div></div><div class="jp-slbl" style="color:var(--amber)">Building</div></div>
+        </div>
+        <div class="jp-gap">
+          <div class="jp-ico">🧭</div>
+          <div class="jp-ttl">Entry timing and patience triggers</div>
+          <div class="jp-body">Understanding the difference between "this is a good company" and "this is a good time to enter" — the Entry & Exit tab is the bridge.</div>
+          <div class="jp-score"><div class="jp-sbar"><div class="jp-sfill" style="width:22%;background:var(--amber)"></div></div><div class="jp-slbl" style="color:var(--amber)">Early stage</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="eyebrow" style="margin-bottom:11px">Your Clarity Timeline</div>
+    <div class="card cp">
+      <div class="ct-item"><div class="ct-dot ct-done">✓</div><div><div class="ct-date">Jan 8, 2026</div><div class="ct-text">Completed onboarding. Starting point: zero experience, moderate risk comfort, ₹5K starting range.</div></div></div>
+      <div class="ct-item"><div class="ct-dot ct-done">✓</div><div><div class="ct-date">Jan 8, 2026</div><div class="ct-text">Read first company — Tata Motors. Clarity Moment generated. Practice investment started.</div></div></div>
+      <div class="ct-item"><div class="ct-dot ct-done">✓</div><div><div class="ct-date">Feb 4, 2026</div><div class="ct-text">Read RBI rate decision. Connected macro event to watchlist company without prompting — first macro-to-company connection.</div></div></div>
+      <div class="ct-item"><div class="ct-dot ct-done">✓</div><div><div class="ct-date">Feb 20, 2026</div><div class="ct-text">Read crude oil event. Correctly identified Asian Paints as most affected without help.</div></div></div>
+      <div class="ct-item"><div class="ct-dot ct-active">→</div><div><div class="ct-date">Now</div><div class="ct-text">Entry & Exit tab — reading the Entry tab for Tata Motors. Next milestone: understand your first exit condition before it triggers.</div></div></div>
+      <div class="ct-item"><div class="ct-dot ct-todo"></div><div><div class="ct-date">Coming up</div><div class="ct-text">First practice investment closes. Post-trade analysis: what held, what didn't, what to build.</div></div></div>
+    </div>
+  </div></div></div>
+</div>
+
+<!-- ══ POST-TRADE ANALYSIS ══ -->
+<div class="view" id="view-posttrade">
+  <div class="page"><div class="sec-sm"><div class="wrap">
+    <div style="margin-bottom:22px"><div class="display" style="font-size:26px;color:var(--ink);margin-bottom:5px">Your read is closed.<br>Here's what it looked like.</div><div style="font-size:13.5px;color:var(--ink4)">Tata Motors · 12 months · ₹5,000 practice</div></div>
+    <div class="card cp" style="margin-bottom:10px;background:var(--sagedim);border-color:var(--sagebd)">
+      <div class="eyebrow ey-s" style="margin-bottom:5px">What your read got right</div>
+      <div class="oc-ttl" style="margin-bottom:7px">Operational improvement — you called it accurately.</div>
+      <div class="oc-t">You read EBITDA margin improvement as the primary signal. That's exactly what drove the story. Operational profitability improved from 7.2% to 14.1% over 12 months — your read held in full on this dimension.</div>
+    </div>
+    <div class="card cp" style="margin-bottom:10px;background:var(--golddim);border-color:var(--goldbd)">
+      <div class="eyebrow ey-g" style="margin-bottom:5px">What changed you didn't anticipate</div>
+      <div class="oc-ttl" style="margin-bottom:7px">JLR EV momentum — not in your original read.</div>
+      <div class="oc-t">The JLR electric vehicle strategy gained traction faster than the business signals suggested. This added a tailwind that wasn't in your reasoning. The outcome was better than your read alone would have predicted — which is worth knowing.</div>
+    </div>
+    <div class="card cp" style="margin-bottom:10px;background:var(--amberdim);border-color:var(--amberbd)">
+      <div class="eyebrow ey-a" style="margin-bottom:5px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--amber)">Where the gap was</div>
+      <div class="oc-ttl" style="margin-bottom:7px">Debt recovery speed — you watched but didn't fully price in.</div>
+      <div class="oc-t">You flagged D/E as the main risk — correctly. But you watched it without building a clear trigger for when the read would break. It improved faster than expected. The habit to build: set the specific number that would change your view before the period starts, not during it.</div>
+    </div>
+    <div class="card cp" style="margin-bottom:18px;border-left:3px solid var(--sagebd)">
+      <div class="eyebrow ey-s" style="margin-bottom:5px">One habit to build from this</div>
+      <div style="font-family:'Fraunces',serif;font-size:17px;color:var(--ink);margin-bottom:7px;line-height:1.4">Before your next practice investment — write your exit condition first.</div>
+      <div style="font-size:13px;color:var(--ink2);line-height:1.67">You read the signals well. The growth is in knowing specifically what would change your view — not in hindsight, but before you start. The Entry & Exit tab is built for exactly this.</div>
+    </div>
+    <div class="conf" style="margin-bottom:18px">
+      <div class="eyebrow ey-s" style="margin-bottom:5px">Updated Clarity Score</div>
+      <div class="conf-v">Score: 35 → 54</div>
+      <div class="conf-bar"><div class="conf-fill" style="width:54%"></div></div>
+      <div class="conf-t" id="posttrade-score">Your fundamental reading is now strong. The next stage is decision discipline — knowing not just what the signals mean but exactly when you'd act on them.</div>
+    </div>
+    <button class="btn b-sage b-xl b-full" onclick="go('discover')">Start a new company →</button>
+  </div></div></div>
+</div>
+
+<!-- ══ MOBILE NAV ══ -->
+<div class="mob-nav" id="mob-nav" style="display:none">
+  <button class="mnb" onclick="go('home')"><div class="mnb-ico">⌂</div><div class="mnb-lbl">Home</div></button>
+  <button class="mnb" onclick="go('discover')"><div class="mnb-ico">◎</div><div class="mnb-lbl">Discover</div></button>
+  <button class="mnb" onclick="go('macro')"><div class="mnb-ico">◈</div><div class="mnb-lbl">Events</div></button>
+  <button class="mnb" onclick="go('investments')"><div class="mnb-ico">◻</div><div class="mnb-lbl">Practice</div></button>
+  <button class="mnb" onclick="go('profile')"><div class="mnb-ico">◉</div><div class="mnb-lbl">Clarity</div></button>
+</div>
+
+
+<script>
+// ══ STATE ══
+const S = {
+  name: '',
+  path: 'a',
+  company: 'Tata Motors',
+  companyIcon: '🚗',
+  tapChoice: null,
+  cmText: '',
+  hasCompletedFirstRun: false,
+  onbAnswers: {}
+};
+
+const COMPANY_DATA = {
+  'Tata Motors': { desc: 'Makes cars, SUVs, trucks and buses — owns Jaguar Land Rover globally.', icon: '🚗', sector: 'Auto' },
+  'Zomato': { desc: 'India\'s largest food delivery platform. Also in quick commerce and B2B supply.', icon: '🍕', sector: 'Consumer Tech' },
+  'HDFC Bank': { desc: 'India\'s largest private sector bank by assets. Retail and corporate banking leader.', icon: '🏦', sector: 'Banking' },
+  'Infosys': { desc: 'Global IT services company. Serves enterprise clients across 50+ countries.', icon: '💻', sector: 'IT Services' },
+  'Asian Paints': { desc: 'India\'s largest paint company. Residential, commercial and industrial coatings.', icon: '🎨', sector: 'Materials' },
+  'IndiGo': { desc: 'India\'s largest airline by market share. Low-cost domestic and international routes.', icon: '✈️', sector: 'Aviation' },
+  'DMart': { desc: 'Hypermarket and supermarket chain. Known for everyday low prices and high footfall.', icon: '🛒', sector: 'Retail' },
+  'Reliance': { desc: 'Conglomerate across energy, telecom (Jio), and retail. India\'s most valuable company.', icon: '⚡', sector: 'Conglomerate' }
+};
+
+// ══ NAVIGATION ══
+function go(view) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('on'));
+  const el = document.getElementById('view-' + view);
+  if (el) el.classList.add('on');
+
+  const mainNav = document.getElementById('main-nav');
+  const onbNav = document.getElementById('onb-nav');
+  const askBtn = document.getElementById('ask-btn');
+  const mobNav = document.getElementById('mob-nav');
+  const appViews = ['home','discover','stock','macro','investments','profile','posttrade','reentry'];
+  const inApp = appViews.includes(view);
+
+  mainNav.style.display = inApp ? 'flex' : 'none';
+  onbNav.style.display = inApp ? 'none' : 'flex';
+  askBtn.style.display = inApp ? 'flex' : 'none';
+  mobNav.style.display = inApp ? 'flex' : 'none';
+
+  // Update nav active state
+  document.querySelectorAll('.nl').forEach(n => n.classList.remove('on'));
+  const navMap = { home: 0, discover: 1, macro: 2, investments: 3, profile: 4 };
+  const navLinks = document.querySelectorAll('.nl');
+  if (navMap[view] !== undefined && navLinks[navMap[view]]) {
+    navLinks[navMap[view]].classList.add('on');
+  }
+
+  // Update mobile nav
+  document.querySelectorAll('.mnb').forEach(b => b.classList.remove('on'));
+  const mobMap = { home: 0, discover: 1, macro: 2, investments: 3, profile: 4 };
+  const mobBtns = document.querySelectorAll('.mnb');
+  if (mobMap[view] !== undefined && mobBtns[mobMap[view]]) {
+    mobBtns[mobMap[view]].classList.add('on');
+  }
+
+  window.scrollTo(0, 0);
+
+  // Special triggers
+  if (view === 'home') populateHome();
+  if (view === 'profile') populateProfile();
+  if (view === 'reentry') populateReentry();
+  if (view === 'onb-sum') generateOnbSummary();
+}
+
+function skipToHome() {
+  S.hasCompletedFirstRun = true;
+  S.name = 'Friend';
+  go('home');
+}
+
+function completeFirstRun() {
+  S.hasCompletedFirstRun = true;
+  go('reentry');
+}
+
+// ══ ONBOARDING ══
+function saveName() {
+  const nm = document.getElementById('user-name').value.trim();
+  if (!nm) { document.getElementById('user-name').style.borderColor = 'var(--risk)'; return; }
+  S.name = nm;
+  go('onb2');
+}
+
+function pick(el, next, key) {
+  el.closest('.view').querySelectorAll('.onb-opt').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  const k = key.split('_')[0];
+  S.onbAnswers[k] = key;
+  setTimeout(() => go(next), 280);
+}
+
+function pickCompany(el, name, icon, next) {
+  el.closest('.view').querySelectorAll('.onb-opt').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  S.company = name;
+  S.companyIcon = icon;
+  setTimeout(() => go(next), 280);
+}
+
+function pickCompanyB(name, icon) {
+  S.company = name;
+  S.companyIcon = icon;
+  const d = COMPANY_DATA[name] || {};
+  document.getElementById('co-name-b').textContent = name;
+  document.getElementById('co-desc-b').textContent = d.desc || '';
+  goStep('step2-company-b', 'b');
+  setTimeout(() => generateSignalConclusions('b'), 800);
+}
+
+// ══ GUIDED FLOW ══
+function goStep(step, path) {
+  S.path = path || S.path;
+  go(step);
+  // Trigger AI for appropriate step
+  if (step === 'step1-company') {
+    const d = COMPANY_DATA[S.company] || {};
+    document.getElementById('co-name-a').textContent = S.company;
+    document.getElementById('co-desc-a').textContent = d.desc || '';
+    document.getElementById('co-name-inline-a').textContent = S.company;
+    setTimeout(() => generateSignalConclusions('a'), 600);
+  }
+  if (step === 'step2-macro-a') {
+    document.getElementById('co-name-macro-a').textContent = S.company;
+    setTimeout(() => generateMacroConnect('a'), 700);
+  }
+  if (step === 'step3-take') {
+    document.getElementById('co-name-take').textContent = S.company;
+  }
+  if (step === 'step4-practice') {
+    if (S.cmText) {
+      document.getElementById('step4-cm-card').style.display = 'block';
+      document.getElementById('step4-cm-text').textContent = S.cmText;
+    }
+  }
+  if (step === 'step5-set') {
+    document.getElementById('step5-name-msg').textContent = S.name ? `${S.name}, your first read is live.` : 'Your first read is live.';
+  }
+}
+
+// ══ THREE STATEMENT TAP ══
+const tapTexts = ['promising', 'uncertain', 'not right for me'];
+function selectTap(idx) {
+  S.tapChoice = idx;
+  document.querySelectorAll('#view-step3-take .tap-card').forEach((c, i) => {
+    c.classList.remove('selected', 'faded');
+    if (i === idx) c.classList.add('selected');
+    else c.classList.add('faded');
+  });
+  setTimeout(() => openClarityMoment(), 600);
+}
+
+function updateTap(idx) {
+  document.querySelectorAll('#view-stock .tap-card[id^="ut"]').forEach((c, i) => {
+    c.classList.remove('selected', 'faded');
+    if (i === idx) c.classList.add('selected');
+    else c.classList.add('faded');
+  });
+}
+
+// ══ CLARITY MOMENT ══
+function openClarityMoment() {
+  const ov = document.getElementById('cm-overlay');
+  const nameEl = document.getElementById('cm-name');
+  const textEl = document.getElementById('cm-text');
+  const loadEl = document.getElementById('cm-loading');
+  const actEl = document.getElementById('cm-actions');
+
+  nameEl.textContent = S.name ? `For ${S.name}` : '';
+  textEl.innerHTML = '<div class="cm-loading" id="cm-loading"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></div>';
+  actEl.style.display = 'none';
+  ov.classList.add('open');
+
+  const tapLabel = ['promising — I want to watch it', 'uncertain, not fully clear', 'not right for me right now'][S.tapChoice || 0];
+  const prompt = buildCMPrompt(tapLabel);
+  callAI(prompt, 250).then(text => {
+    S.cmText = text;
+    textEl.innerHTML = text.split('\n').filter(l => l.trim()).map(l =>
+      `<p style="margin-bottom:12px;font-style:italic">${l}</p>`
+    ).join('');
+    actEl.style.display = 'flex';
+    const nextBtn = document.getElementById('cm-next-btn');
+    if (nextBtn) nextBtn.textContent = S.path === 'a' ? 'Start Practice Investment →' : 'Start Practice Investment →';
+  }).catch(() => {
+    textEl.innerHTML = '<p style="font-style:italic;color:var(--ink2)">The signals you read point in the same direction as your instinct. That alignment is worth noting — it means you\'re reading the business, not just the price. One thing to watch closely: the debt picture. It\'s the variable that determines whether this stays promising.</p>';
+    actEl.style.display = 'flex';
+  });
+}
+
+function buildCMPrompt(tapLabel) {
+  return `You are Clarity First — an investing companion for young Indian first-time investors aged 17-22. Your voice: smart, warm, plain language. Short sentences. Never jargon. Never alarming.
+
+The user just read a company (${S.company}) and tapped: "${tapLabel}".
+Their profile: name=${S.name || 'a first-time investor'}, experience=${S.onbAnswers.invest||'new'}, risk comfort=${S.onbAnswers.risk||'moderate'}, motivation=${S.onbAnswers.why||'grow savings'}.
+
+Write a Clarity Moment — exactly 3 sentences. No headings, no bullets.
+
+Sentence 1: What the signals mean together for THIS company (use their name if available).
+Sentence 2: What it means for them specifically — surface any useful tension between their tap choice and the signals.
+Sentence 3: One concrete thing to watch or act on.
+
+Rules: Begin with their name if provided. Never predict prices. Never give buy/sell advice. Plain language only. Each sentence on its own line.`;
+}
+
+function cmNext() {
+  document.getElementById('cm-overlay').classList.remove('open');
+  goStep('step4-practice', S.path);
+}
+
+function closeCM() {
+  document.getElementById('cm-overlay').classList.remove('open');
+  goStep('step4-practice', S.path);
+}
+
+function confirmStep4() {
+  go('step5-set');
+}
+
+// ══ SIGNAL CONCLUSIONS ══
+function generateSignalConclusions(suffix) {
+  const sigs = ['sig1-conclusion-' + suffix, 'sig2-conclusion-' + suffix, 'sig3-conclusion-' + suffix];
+  const prompts = [
+    `Write one sentence in plain language about what strong revenue and margin growth means for a first-time investor considering this company for the first time. Warm, honest, no jargon. Start with "The business..."`,
+    `Write one sentence in plain language about what elevated debt means for a first-time investor. Not alarming but honest. Start with "This is the..."`,
+    `Write one sentence in plain language about what moderate confidence means for a first-time investor with a 12-month view. Warm and honest. Start with "Worth watching..."`
+  ];
+  sigs.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    callAI(prompts[i], 80).then(text => {
+      el.textContent = text;
+    }).catch(() => {
+      const fallbacks = [
+        'The business is on a genuine upward trajectory — not a one-quarter surprise.',
+        'This is the one number to watch most closely. If it improves, your read strengthens.',
+        'Worth watching carefully. Not urgent, but worth the patience required.'
+      ];
+      el.textContent = fallbacks[i];
+    });
+  });
+}
+
+function generateMacroConnect(suffix) {
+  const el = document.getElementById('macro-connect-' + suffix);
+  if (!el) return;
+  const prompt = `One sentence connecting "RBI holding rates steady" to ${S.company} specifically, for a first-time investor. Plain language, no jargon, warm tone. Max 30 words. Start with "For ${S.company}..."`;
+  callAI(prompt, 80).then(text => {
+    el.textContent = text;
+    el.style.color = 'var(--teal2)';
+  }).catch(() => {
+    el.textContent = `For ${S.company} — stable rates mean their debt repayments stay predictable, which is important given the elevated borrowing level you read earlier.`;
+    el.style.color = 'var(--teal2)';
+  });
+}
+
+// ══ ONBOARDING SUMMARY — AI ══
+function generateOnbSummary() {
+  const nameEl = document.getElementById('sum-headline');
+  const textEl = document.getElementById('sum-ai-text');
+  const ctaEl = document.getElementById('sum-cta');
+  if (S.name) nameEl.textContent = `${S.name}, here's your starting point.`;
+
+  const expMap = { invest_never: 'no experience', invest_tried: 'tried once or twice', invest_regular: 'invests sometimes' };
+  const whyMap = { why_grow: 'grow savings', why_understand: 'understand investing', why_wealth: 'build long-term wealth', why_curious: 'just curious' };
+  const riskMap = { risk_low: 'low — exits quickly', risk_med: 'medium — anxious but holds', risk_high: 'high — stays calm', risk_unsure: 'unsure' };
+  const amtMap = { amt_small: 'under ₹5K', amt_mid: '₹5K–₹25K', amt_large: 'over ₹25K', amt_unsure: 'unsure' };
+
+  const prompt = `You are Clarity First. Write a warm 2-sentence personalised starting summary for a young Indian investor named ${S.name || 'them'}. 
+Profile: experience=${expMap[S.onbAnswers.invest]||'new'}, motivation=${whyMap[S.onbAnswers.why]||'grow savings'}, risk=${riskMap[S.onbAnswers.risk]||'medium'}, amount=${amtMap[S.onbAnswers.amt]||'unsure'}, first company=${S.company}.
+Sentence 1: Acknowledge where they are honestly and warmly — don't be condescending.
+Sentence 2: Tell them specifically what Clarity First will help them do given their profile.
+Short sentences, warm tone, no jargon. Two sentences only.`;
+
+  callAI(prompt, 120).then(text => {
+    textEl.style.cssText = 'font-family:Fraunces,serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.6;margin-bottom:16px';
+    textEl.textContent = text;
+    ctaEl.style.display = 'flex';
+  }).catch(() => {
+    textEl.style.cssText = 'font-family:Fraunces,serif;font-size:16px;font-style:italic;color:var(--ink);line-height:1.6;margin-bottom:16px';
+    textEl.textContent = S.name ?
+      `${S.name}, starting from zero is actually the best place to begin — there's nothing to unlearn. We'll help you read ${S.company} so clearly that you'll know exactly what you're deciding and why.` :
+      `Starting from zero is actually the best place to begin — there's nothing to unlearn. We'll help you read ${S.company} so clearly that you'll know exactly what you're deciding and why.`;
+    ctaEl.style.display = 'flex';
+  });
+}
+
+// ══ STOCK TABS ══
+function stockTab(tab) {
+  document.querySelectorAll('.stab').forEach(t => t.classList.remove('on'));
+  document.querySelectorAll('.stab-panel').forEach(p => p.classList.remove('on'));
+  const tabMap = { overview: 0, metrics: 1, timeline: 2, entry: 3, thinking: 4 };
+  const tabs = document.querySelectorAll('.stab');
+  if (tabMap[tab] !== undefined && tabs[tabMap[tab]]) tabs[tabMap[tab]].classList.add('on');
+  const panel = document.getElementById('sp-' + tab);
+  if (panel) panel.classList.add('on');
+}
+
+// ══ METRIC BLOCKS ══
+function toggleMb(el) {
+  el.classList.toggle('open');
+}
+
+// ══ MACRO EVENTS ══
+function toggleMe(el) {
+  const exp = el.querySelector('.me-expand');
+  if (exp) exp.classList.toggle('open');
+}
+
+function filterMe(btn, cat) {
+  document.querySelectorAll('.fbar .fb').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+// ══ POPULATE HOME ══
+function populateHome() {
+  const greeting = document.getElementById('home-greeting');
+  const hour = new Date().getHours();
+  const greet = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  greeting.textContent = S.name ? `${greet}, ${S.name}.` : `${greet}.`;
+}
+
+function populateProfile() {
+  const head = document.getElementById('profile-name-head');
+  if (S.name && head) head.textContent = `${S.name}'s Clarity`;
+
+  const scoreEl = document.getElementById('clarity-score-sentence');
+  if (!scoreEl) return;
+  const prompt = `One sentence Clarity Score summary for ${S.name || 'the user'}, a beginner investor who has read 2 companies, understands business signals well, is still building macro awareness. Score is 35/100. Warm, honest, no jargon. Max 25 words.`;
+  callAI(prompt, 60).then(text => {
+    scoreEl.textContent = text;
+  }).catch(() => {});
+}
+
+function populateReentry() {
+  const nameEl = document.getElementById('reentry-name');
+  if (nameEl && S.name) nameEl.textContent = `Welcome back, ${S.name}.`;
+}
+
+// ══ PRACTICE INVESTMENT MODAL ══
+function openModal() {
+  const ov = document.getElementById('pi-overlay');
+  const cmEl = document.getElementById('pi-cm-reminder');
+  if (S.cmText) {
+    cmEl.textContent = S.cmText.split('\n')[0] || S.cmText.substring(0, 140);
+    cmEl.style.display = 'block';
+  }
+  ov.classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('pi-overlay').classList.remove('open');
+}
+
+function overlayBg(e) {
+  if (e.target === e.currentTarget) closeModal();
+}
+
+function confirmPI() {
+  closeModal();
+  go('investments');
+}
+
+// ══ ASK BUTTON ══
+function openAsk() {
+  document.getElementById('ask-sheet').classList.add('open');
+  document.getElementById('ask-input').focus();
+}
+
+function closeAsk() {
+  document.getElementById('ask-sheet').classList.remove('open');
+  document.getElementById('ask-response').classList.remove('show');
+  document.getElementById('ask-response').textContent = '';
+  document.getElementById('ask-input').value = '';
+}
+
+async function submitAsk() {
+  const input = document.getElementById('ask-input').value.trim();
+  if (!input) return;
+  const resp = document.getElementById('ask-response');
+  resp.textContent = '';
+  resp.classList.add('show');
+  resp.innerHTML = '<span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span>';
+  const currentView = document.querySelector('.view.on');
+  const context = currentView ? currentView.id.replace('view-', '') : 'general';
+  const prompt = `You are Clarity First — a warm, plain-language investing companion for young Indian beginners. The user is currently on the "${context}" screen.
+
+Question: "${input}"
+
+Answer in 2-3 sentences. Plain language only. No jargon without explanation. Warm and honest tone. Never give a buy/sell recommendation.`;
+  callAI(prompt, 120).then(text => {
+    resp.textContent = text;
+  }).catch(() => {
+    resp.textContent = "Good question. The clearest answer I can give right now: look at what the signals are telling you together, not just individually. If you're still unsure after that, that uncertainty itself is useful information.";
+  });
+}
+
+// ══ AI API ══
+async function callAI(prompt, maxTokens) {
+  const response = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: maxTokens || 300,
+      messages: [{ role: 'user', content: prompt }]
+    })
+  });
+  if (!response.ok) throw new Error('API error');
+  const data = await response.json();
+  const text = (data.content || []).map(b => b.text || '').join('').trim();
+  if (!text) throw new Error('Empty response');
+  return text;
+}
+
+// ══ INIT ══
+window.addEventListener('load', () => {
+  go('f1s1');
+  document.getElementById('user-name').addEventListener('keydown', e => {
+    if (e.key === 'Enter') saveName();
+  });
+  document.getElementById('ask-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitAsk(); }
+  });
+});
+</script>
+</body>
+</html>
